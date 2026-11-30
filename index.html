@@ -301,6 +301,7 @@ footer .flogo{width:140px;aspect-ratio:1499/251;background:linear-gradient(90deg
           <li>M'adapto a les teves peticions</li>
         </ul>
         <div class="pr" id="sesPrice">60 €</div>
+        <p style="font-size:13px;color:var(--muted);margin:10px 0 0">* Preu per a partits a La Garriga i voltants. Per a altres desplaçaments, consulta'm el preu.</p>
         <div class="row"><a class="cta" id="sesCta" href="#" rel="noopener" data-goatcounter-click="reserva-pack-nadal" data-goatcounter-title="Reserva Pack de Nadal (WhatsApp)">Reserva la sessió</a><span style="font-size:14px;color:var(--muted)">També com a val regal</span></div>
         <form class="gal" id="galForm">
           <label for="galCode">Ja has fet la sessió? Entra a la teva galeria</label>
@@ -891,8 +892,8 @@ Promise.all([loadImgs(), loadLogo(), document.fonts&&document.fonts.load?documen
 (function(){
   // Preu fix 49 €; els 5 primers que reservin, 40 €. Posa early=false quan s'acabin les 5 places.
   var early = true;
-  document.getElementById("sesPrice").innerHTML = "49 €<small>" + (early ? "<b style='color:var(--accent)'>Només queda 1 reserva a 40 €</b>" : "20 fotos editades") + "</small>";
-  document.getElementById("promoTxt").innerHTML = "Regala-li el seu millor partit · 49&nbsp;€" + (early ? " · <b style='text-transform:none'>només queda 1 reserva a 40&nbsp;€</b>" : "");
+  document.getElementById("sesPrice").innerHTML = "49 €<sup style='font-size:.5em;color:var(--accent)'>*</sup><small>" + (early ? "<b style='color:var(--accent)'>Només queda 1 reserva a 40 €</b>" : "20 fotos editades") + "</small>";
+  document.getElementById("promoTxt").innerHTML = "Regala-li el seu millor partit · 49&nbsp;€*" + (early ? " · <b style='text-transform:none'>només queda 1 reserva a 40&nbsp;€</b>" : "");
   var cd = document.getElementById("promoCd");
   if(early){ cd.textContent = "Última plaça!"; cd.hidden = false; }
   document.getElementById("sesCta").href = "https://wa.me/34639234492?text=" + encodeURIComponent("Hola Sergi! NADAL. M'interessa el Pack de Nadal de fotos de futbol.");
