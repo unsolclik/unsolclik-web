@@ -840,8 +840,10 @@ $("lbPrev").onclick=e=>{ e.stopPropagation(); stepLb(-1); }; $("lbNext").onclick
 let tx=null; $("lb").addEventListener("touchstart",e=>{ tx=e.touches[0].clientX; },{passive:true});
 $("lb").addEventListener("touchend",e=>{ if(tx===null) return; const dx=e.changedTouches[0].clientX-tx; tx=null; if(Math.abs(dx)>45) stepLb(dx<0?1:-1); },{passive:true});
 
-$("events").onclick=e=>{ const b=e.target.closest(".ev"); if(!b) return; state.ev=EVENTS.find(x=>x.id===b.dataset.id); state.point=null; state.q=""; $("dorsal").value=""; renderAll(); };
-$("folders").onclick=e=>{ const b=e.target.closest("[data-folder]"); if(!b) return; state.point= state.point===b.dataset.folder? null : b.dataset.folder; renderHead(); renderGrid(); document.querySelector(".tools").scrollIntoView({behavior:reduce?"auto":"smooth"}); };
+function gc(path,title){ try{ if(window.goatcounter&&window.goatcounter.count) window.goatcounter.count({path:path,title:title,event:true}); }catch(_){} }
+const slug=t=>String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+$("events").onclick=e=>{ const b=e.target.closest(".ev"); if(!b) return; state.ev=EVENTS.find(x=>x.id===b.dataset.id); state.point=null; state.q=""; $("dorsal").value=""; renderAll(); gc("esport-"+state.ev.id,"Esport: "+state.ev.name); };
+$("folders").onclick=e=>{ const b=e.target.closest("[data-folder]"); if(!b) return; state.point= state.point===b.dataset.folder? null : b.dataset.folder; if(state.point) gc("carpeta-"+state.ev.id+"-"+slug(state.point),"Carpeta: "+state.ev.name+" · "+state.point); renderHead(); renderGrid(); document.querySelector(".tools").scrollIntoView({behavior:reduce?"auto":"smooth"}); };
 $("chips").onclick=e=>{ const b=e.target.closest(".chip"); if(!b) return; state.point=b.dataset.p||null; renderHead(); renderGrid(); };
 $("dorsal").oninput=e=>{ e.target.value=e.target.value.replace(/\D/g,"").slice(0,5); state.q=e.target.value; renderGrid(); };
 $("clear").onclick=()=>{ $("dorsal").value=""; state.q=""; renderGrid(); $("dorsal").focus(); };
