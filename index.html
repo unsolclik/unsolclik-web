@@ -273,6 +273,76 @@ footer .flogo{width:140px;aspect-ratio:1499/251;background:linear-gradient(90deg
 #sessions{padding-top:20px}
 #sessions .ses{border:2px solid var(--accent);box-shadow:0 12px 32px -12px rgba(28,25,21,.22)}
 @media (prefers-reduced-motion: reduce){*{transition-property:opacity!important}}
+/* ================= Redisseny: web de fotògraf ================= */
+body{padding-bottom:0}
+h2{font-family:var(--display);font-weight:900;font-size:clamp(26px,3.6vw,38px);line-height:1.04;letter-spacing:-.03em;margin:0 0 8px;text-wrap:balance}
+.sec2{padding:clamp(40px,7vw,72px) 0 0}
+.sec2 h2{font-size:clamp(26px,3.6vw,38px)}
+.lead{font-size:clamp(16px,1.6vw,18px)}
+/* Portada a pantalla completa amb cercador */
+.cover{height:auto;min-height:min(86svh,760px)}
+@media (min-width:761px){.cover{min-height:clamp(520px,64vw,720px)}}
+.cover .wrap{min-height:inherit;gap:14px}
+.cover .logo{width:clamp(250px,52vw,620px)}
+.find{width:min(560px,100%);margin-top:clamp(10px,2vw,18px)}
+.find label{display:block;color:#fff;font-family:var(--display);font-weight:800;font-size:clamp(18px,2.2vw,22px);letter-spacing:-.01em;margin-bottom:8px}
+.find .fbox{display:flex;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:14px;padding:6px}
+.find input{flex:1;min-width:0;border:0;background:transparent;color:#fff;font-size:18px;padding:10px 12px;font-variant-numeric:tabular-nums}
+.find input::placeholder{color:rgba(255,255,255,.7)}
+.find input:focus{outline:none}
+.find .fbox:focus-within{border-color:#fff}
+.find .cta{padding:12px 22px}
+.fmsg{min-height:1.4em;margin:8px 0 0;color:rgba(255,255,255,.9);font-size:14px}
+.cover .more{color:rgba(255,255,255,.85);font-size:15px;text-underline-offset:4px;align-self:flex-start}
+/* Pack de Nadal: franja compacta */
+.ses{display:grid;grid-template-columns:150px 1fr auto;gap:22px;align-items:center;background:var(--surface);border:2px solid var(--accent);border-radius:18px;padding:16px 22px 16px 16px}
+.ses .sp{width:150px;height:150px;object-fit:cover;border-radius:12px;display:block}
+.ses h2{font-size:clamp(22px,2.6vw,30px);margin:8px 0 4px}
+.ses .lead{margin:0;font-size:15px}
+.ses .inc{margin-top:8px;font-size:14px}
+.ses .inc summary{cursor:pointer;font-weight:600;color:var(--ink);text-underline-offset:3px;text-decoration:underline}
+.ses .inc ul{margin:8px 0;padding-left:18px}
+.ses .inc .note{color:var(--muted);font-size:13px;margin:0}
+.ses .sbuy{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.ses .pr{font-size:48px}
+.ses .gift{font-size:13px;color:var(--muted)}
+@media (max-width:760px){.ses{grid-template-columns:96px 1fr;gap:14px;padding:14px}.ses .sp{width:96px;height:96px}.ses .sbuy{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center;gap:12px}.ses .pr{font-size:40px}}
+/* Últim esdeveniment: protagonista */
+.spotc{position:relative;display:block;width:100%;border:0;padding:0;border-radius:20px;overflow:hidden;background:var(--ink);cursor:pointer;text-align:left;color:#fff;aspect-ratio:16/9;min-height:320px}
+@media (max-width:760px){.spotc{aspect-ratio:4/5}}
+@media (min-width:761px){.spotc{aspect-ratio:auto;height:min(62vh,560px)}.spotc img{object-position:50% 35%}}
+.spotc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.spotc:hover img{transform:scale(1.03)}}
+.spotc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.78) 100%)}
+.spotc .ct{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:clamp(18px,3vw,32px);display:grid;gap:6px}
+.spotc .lab{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--accent-ui);border-radius:6px;padding:3px 9px;justify-self:start}
+.spotc b{font-family:var(--display);font-weight:900;font-size:clamp(32px,6vw,64px);line-height:.98;letter-spacing:-.035em}
+.spotc .sub{color:rgba(255,255,255,.85);font-size:15px}
+.spotc em{font-style:normal;font-weight:700;margin-top:6px}
+.gtitle{margin-top:clamp(40px,7vw,72px)}
+/* Menys caixes */
+.packc{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:16px 0 8px}
+.packc.best{border:0;border-top:3px solid var(--accent);padding-top:22px}
+.packc .badge{left:0}
+.free{border:0;background:var(--surface);border-radius:18px;padding:20px}
+.about{background:transparent;border:0;padding:0;align-items:start}
+.about .tags span{background:var(--surface)}
+/* Peu fosc */
+footer{margin:clamp(48px,8vw,88px) calc(50% - 50vw) 0;padding:40px max(16px,calc(50vw - 574px)) 120px;background:var(--ink);color:rgba(243,237,226,.7);border:0}
+footer .flogo{background:linear-gradient(90deg,#fff 58.8%,var(--accent) 58.8%);width:180px}
+footer details summary{color:var(--bg)}
+footer .lnk{border-color:rgba(243,237,226,.5);color:var(--bg)}
+footer .gal label{color:var(--bg)}
+footer .gal input{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff}
+footer .gal input::placeholder{color:rgba(255,255,255,.55)}
+footer .gal button{background:var(--accent-ui)}
+html,body{overflow-x:clip}
+.search{max-width:100%}
+.steps{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:4px}
+.step{background:none;border:0;padding:0;font-size:15px}
+@media (max-width:760px){.hm{display:none}}
+.hero .txt p#evSub{text-wrap:balance}
+
 
 /* ---------- Moviment (Emil Kowalski: transform/opacity, ease-out fort, reduced-motion inclòs) ---------- */
 /* Portada: el logo es revela d'esquerra a dreta i el lema puja just després. Només una vegada, en entrar. */
@@ -317,38 +387,50 @@ footer .flogo{width:140px;aspect-ratio:1499/251;background:linear-gradient(90deg
   <div class="wrap">
     <div class="logo" role="img" aria-label="unsolclik."></div>
     <div class="tag">Un sol clic, al moment perfecte · Fotografia esportiva</div>
+    <form class="find" id="findForm" role="search">
+      <label for="findDorsal">Troba les teves fotos</label>
+      <div class="fbox"><input id="findDorsal" inputmode="numeric" autocomplete="off" placeholder="El teu dorsal o número"><button class="cta" type="submit">Busca</button></div>
+      <p class="fmsg" id="findMsg" aria-live="polite"></p>
+    </form>
+    <a class="more" href="#ultim">o mira l'últim esdeveniment ↓</a>
   </div>
 </section>
 <div class="wrap">
 
   <section class="sec2" id="sessions">
     <div class="ses">
-      <div class="pics"><img src="fotos/jb/jb-06.jpg" alt="Jugador amb la samarreta del club" loading="lazy"><img src="fotos/jb/jb-05.jpg" alt="Jugada durant un partit" loading="lazy"><img src="fotos/jb/jb-03.jpg" alt="Conducció de pilota" loading="lazy"></div>
-      <div>
-        <span class="sbadge" id="sesBadge">Places limitades · No et quedis sense</span>
+      <img class="sp" src="fotos/jb/jb-06.jpg" alt="Jugador amb la samarreta del club" loading="lazy">
+      <div class="sbody">
+        <span class="sbadge" id="sesBadge">Places limitades<span class="hm"> · No et quedis sense</span></span>
         <h2>Regala-li el seu millor partit</h2>
-        <p class="lead" style="margin:0">Les 20 millors fotos del teu fill o filla jugant un partit, editades com un professional.</p>
-        <ul>
-          <li>Sessió de fotos durant un partit</li>
-          <li>Les 20 que més t'agradin</li>
-          <li>Per a jugadors i jugadores de totes les edats</li>
-          <li>Editades a mà, entrega digital</li>
-          <li>M'adapto a les teves peticions</li>
-        </ul>
-        <div class="pr" id="sesPrice">60 €</div>
-        <p style="font-size:13px;color:var(--muted);margin:10px 0 0">* Preu per a partits a La Garriga i voltants. Per a altres desplaçaments, consulta'm el preu.</p>
-        <div class="row"><a class="cta" id="sesCta" href="#" rel="noopener" data-goatcounter-click="reserva-pack-nadal" data-goatcounter-title="Reserva Pack de Nadal (WhatsApp)">Reserva la sessió</a><span style="font-size:14px;color:var(--muted)">També com a val regal</span></div>
+        <p class="lead">Les 20 millors fotos del teu fill o filla jugant un partit, editades com un professional.</p>
+        <details class="inc">
+          <summary>Què inclou</summary>
+          <ul>
+            <li>Sessió de fotos durant un partit</li>
+            <li>Les 20 que més t'agradin</li>
+            <li>Per a jugadors i jugadores de totes les edats</li>
+            <li>Editades a mà, entrega digital</li>
+            <li>M'adapto a les teves peticions</li>
+          </ul>
+          <p class="note">* Preu per a partits a La Garriga i voltants. Per a altres desplaçaments, consulta'm el preu.</p>
+        </details>
+      </div>
+      <div class="sbuy">
+        <div class="pr" id="sesPrice">49 €</div>
+        <a class="cta" id="sesCta" href="#" rel="noopener" data-goatcounter-click="reserva-pack-nadal" data-goatcounter-title="Reserva Pack de Nadal (WhatsApp)">Reserva la sessió</a>
+        <span class="gift">També com a val regal</span>
       </div>
     </div>
   </section>
 
-  <section class="car" aria-label="Fotos destacades" aria-roledescription="carrusel">
-    <div class="track" id="track"></div>
-    <button class="nav prev" id="prev" aria-label="Foto anterior">‹</button>
-    <button class="nav next" id="next" aria-label="Foto següent">›</button>
-    <div class="dots" id="dots"></div>
+  <section class="sec2 spot" id="ultim" aria-label="Últim esdeveniment">
+    <button class="spotc" id="spot" type="button"></button>
   </section>
 
+
+  <div class="gwrap">
+  <h2 class="gtitle" id="galeries">Totes les galeries</h2>
   <nav class="events" id="events" aria-label="Esdeveniments"></nav>
 
   <section class="hero">
@@ -377,17 +459,30 @@ footer .flogo{width:140px;aspect-ratio:1499/251;background:linear-gradient(90deg
 
   <div class="found" id="found"></div>
   <div class="grid" id="grid"></div>
+  </div>
 
+  <section class="sec2" id="packsec">
   <h2>Packs de fotografies</h2>
-  <p class="lead" style="margin-top:-4px">Tria el que vulguis i et passem el preu per privat.</p>
+  <p class="lead">Tria el que vulguis i et passem el preu per privat.</p>
   <div class="packs" id="packs"></div>
   <p class="guar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px;color:var(--ok)"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Garantia: si les fotos no t'agraden, et tornem els diners.</p>
+  </section>
 
   <div class="free">
     <div class="story"><img id="storyPrev" alt="Exemple de foto amb marc per a històries"></div>
     <div style="flex:1;min-width:200px"><b>Una foto gratis per a Instagram</b><p>Tria una foto teva i menciona <strong data-ig></strong> quan la pengis. T'enviem la versió per a històries, amb el marc de la cursa i sense marques d'aigua.</p></div>
     <button class="cta" data-pack="free">Vull la meva foto gratis</button>
   </div>
+
+  <section class="sec2" aria-label="Moments destacats">
+  <h2>Moments destacats</h2>
+  <div class="car" aria-roledescription="carrusel">
+    <div class="track" id="track"></div>
+    <button class="nav prev" id="prev" aria-label="Foto anterior">‹</button>
+    <button class="nav next" id="next" aria-label="Foto següent">›</button>
+    <div class="dots" id="dots"></div>
+  </div>
+  </section>
 
   <section class="sec2" id="organitzadors">
     <div class="org">
@@ -652,7 +747,7 @@ const shown=()=> state.ev.photos.filter(p=>(!state.q||p.dorsals.includes(+state.
 
 /* ---------- render ---------- */
 function renderEvents(){
-  $("events").innerHTML=EVENTS.map(e=>`<button class="ev" data-id="${e.id}" aria-pressed="${e===state.ev}"><img alt="" src="${e.real[0]?e.real[0].file:drawPhoto(e,e.photos[0],160,160)}"><span><b>${e.name}</b><small>${e.photos.length} fotos · ${e.date?e.date:e.sub.split("·").pop().trim()}</small></span></button>`).join("");
+  $("events").innerHTML=EVENTS.slice().reverse().map(e=>`<button class="ev" data-id="${e.id}" aria-pressed="${e===state.ev}"><img alt="" src="${e.real[0]?e.real[0].file:drawPhoto(e,e.photos[0],160,160)}"><span><b>${e.name}</b><small>${e.photos.length} fotos · ${e.date?e.date:e.sub.split("·").pop().trim()}</small></span></button>`).join("");
 }
 function renderHead(){
   $("evTitle").textContent=state.ev.name; $("evSub").textContent=state.ev.sub; $("idline").textContent=HEADLINES[state.ev.sport]||""; renderLaunch();
@@ -926,6 +1021,20 @@ function renderStory(){ // exemple del marc per a històries que rep qui compart
 }
 function pickHash(){ if(location.hash==="#jb"){ state.ev=EVENTS.find(x=>x.id==="fut"); state.point="Juvenil B"; state.q=""; $("dorsal").value=""; renderAll(); return; } const e=EVENTS.find(x=>x.id===location.hash.slice(1)); if(e && e!==state.ev){ state.ev=e; state.point=null; state.q=""; $("dorsal").value=""; renderAll(); } }
 window.addEventListener("hashchange",pickHash); pickHash();
+/* ---------- Últim esdeveniment i cercador de la portada ---------- */
+function goGallery(){ $("galeries").scrollIntoView({behavior:reduce?"auto":"smooth"}); }
+(function(){
+  const e=LATEST, f=e.folders&&Object.values(e.folders)[0], img=(f&&f.cover)||(e.real[0]&&e.real[0].file)||"";
+  $("spot").innerHTML=`<img src="${img}" alt="" loading="lazy"><span class="ct"><span class="lab">Últim esdeveniment</span><b>${e.name}</b><span class="sub">${e.sub}${e.date?" · "+e.date:""}</span><em>Veure les ${e.photos.length} fotos →</em></span>`;
+  $("spot").setAttribute("aria-label",`${e.name}: veure les ${e.photos.length} fotos`);
+  $("spot").onclick=()=>{ state.ev=e; state.enter=true; state.point=null; state.q=""; $("dorsal").value=""; renderAll(); gc("esport-"+e.id,"Esport: "+e.name); goGallery(); };
+  $("findDorsal").oninput=ev=>{ ev.target.value=ev.target.value.replace(/\D/g,"").slice(0,5); $("findMsg").textContent=""; };
+  $("findForm").onsubmit=ev=>{ ev.preventDefault(); const v=$("findDorsal").value.trim(); if(!v){ $("findDorsal").focus(); return; }
+    const order=[LATEST,...EVENTS.slice().reverse().filter(x=>x!==LATEST)];
+    const hit=order.find(x=>x.photos.some(p=>p.dorsals.map(String).includes(v)));
+    if(!hit){ $("findMsg").textContent=`Encara no tenim fotos amb el ${v}. Mira les galeries o escriu-me i la busco a mà.`; return; }
+    state.ev=hit; state.enter=true; state.point=null; state.q=v; $("dorsal").value=v; renderAll(); gc("cerca-portada","Cerca des de la portada"); goGallery(); };
+})();
 { const nav=$("events"), act=nav&&nav.querySelector('[aria-pressed="true"]'); if(act) nav.scrollLeft=act.offsetLeft-nav.offsetLeft-16; }
 (function(){ let els=[...document.querySelectorAll(".sec2,.car,.hero")].filter(el=>el.getBoundingClientRect().top>innerHeight);
   els.forEach(el=>el.classList.add("reveal")); let tick=false;
