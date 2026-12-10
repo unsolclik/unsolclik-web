@@ -281,6 +281,7 @@ h2{font-family:var(--display);font-weight:900;font-size:clamp(26px,3.6vw,38px);l
 .lead{font-size:clamp(16px,1.6vw,18px)}
 /* Portada a pantalla completa amb cercador */
 .cover{height:auto;min-height:min(86svh,760px)}
+@media (max-width:760px){.cover{min-height:min(74svh,600px)}.cover .bg{background-position:var(--mx,50%) center!important;transform:none!important}.cover .bg.nomob{display:none}}
 @media (min-width:761px){.cover{min-height:clamp(520px,64vw,720px)}}
 .cover .wrap{min-height:inherit;gap:14px}
 .cover .logo{width:clamp(250px,52vw,620px)}
@@ -380,10 +381,10 @@ html,body{overflow-x:clip}
 <script>document.documentElement.classList.add("js")</script>
 <a class="promo" href="#sessions" id="promo" data-goatcounter-click="banda-pack-nadal" data-goatcounter-title="Clic a la banda del Pack de Nadal"><span class="in"><b>Pack de Nadal</b><span id="promoTxt">Regala-li el seu millor partit · 20 fotos editades</span><span class="cd" id="promoCd" hidden></span><span class="go">Reserva ara →</span></span></a>
 <section class="cover" aria-label="unsolclik, fotografia esportiva">
-  <div class="bg on" style="background-image:url(fotos/portada-futbol.jpg);background-position:center 55%"></div>
-  <div class="bg" style="background-image:url(fotos/portada-trail.jpg);background-position:55% 60%"></div>
-  <div class="bg" style="background-image:url(fotos/portada-ciclocros.jpg);background-position:center 60%"></div>
-  <div class="bg" style="background-image:url(fotos/portada-sala.jpg);background-position:center 55%"></div>
+  <div class="bg on" style="background-image:url(fotos/portada-futbol.jpg);background-position:center 55%;--mx:28%"></div>
+  <div class="bg nomob" style="background-image:url(fotos/portada-trail.jpg);background-position:55% 60%;--mx:57%"></div>
+  <div class="bg" style="background-image:url(fotos/portada-ciclocros.jpg);background-position:center 60%;--mx:42%"></div>
+  <div class="bg" style="background-image:url(fotos/portada-sala.jpg);background-position:center 55%;--mx:72%"></div>
   <div class="wrap">
     <div class="logo" role="img" aria-label="unsolclik."></div>
     <div class="tag">Un sol clic, al moment perfecte · Fotografia esportiva</div>
@@ -938,7 +939,7 @@ $("track").onclick=e=>{
 };
 
 /* ---------- portada: fos encadenat entre les fotos en blanc i negre ---------- */
-(()=>{ const bgs=[...document.querySelectorAll(".cover .bg")]; let i=0;
+(()=>{ const bgs=[...document.querySelectorAll(".cover .bg")].filter(b=>getComputedStyle(b).display!=="none"); let i=0;
   if(reduce || bgs.length<2) return;
   setInterval(()=>{ if(document.hidden) return; bgs[i].classList.remove("on"); i=(i+1)%bgs.length; bgs[i].classList.add("on"); },5500);
 })();
