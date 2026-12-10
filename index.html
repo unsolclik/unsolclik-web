@@ -15,6 +15,7 @@
   --display:"Archivo","Arial Black",system-ui,sans-serif;
   --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
   color-scheme:light;
+  --ease-out:cubic-bezier(0.23,1,0.32,1); --ease-in-out:cubic-bezier(0.77,0,0.175,1); --ease-drawer:cubic-bezier(0.32,0.72,0,1);
 }
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -24,7 +25,7 @@ button,input{font:inherit;color:inherit}
 .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
 
 .cover{position:relative;height:clamp(300px,46vw,560px);background:#0b0b0b;color:#fff;overflow:hidden}
-.cover .bg{position:absolute;inset:0;background-size:cover;background-repeat:no-repeat;opacity:0;transform:scale(1.04);transition:opacity 1.4s ease,transform 7s ease-out}
+.cover .bg{position:absolute;inset:0;background-size:cover;background-repeat:no-repeat;opacity:0;transform:scale(1.04);transition:opacity 1.4s var(--ease-in-out),transform 7s linear}
 .cover .bg.on{opacity:1;transform:scale(1)}
 .cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15) 0%,rgba(0,0,0,0) 40%,rgba(0,0,0,.65) 100%)}
 .cover .wrap{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding-bottom:clamp(20px,4vw,44px)}
@@ -49,8 +50,8 @@ header{padding:20px 0 8px;display:flex;align-items:center;justify-content:space-
 .track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:2px 0}
 .track::-webkit-scrollbar{display:none}
 .slide{flex:0 0 clamp(240px,30vw,360px);scroll-snap-align:start;position:relative;border-radius:14px;overflow:hidden;aspect-ratio:2/3;border:0;padding:0;cursor:pointer;background:var(--line)}
-.slide img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
-.slide:hover img{transform:scale(1.03)}
+.slide img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.slide:hover img{transform:scale(1.03)}}
 .slide .cap{position:absolute;left:0;right:0;bottom:0;padding:40px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.7));color:#fff;text-align:left}
 .slide .cap b{display:block;font-family:var(--display);font-weight:800;font-size:16px;letter-spacing:-.01em}
 .slide .cap span{font-size:13px;opacity:.9}
@@ -107,7 +108,7 @@ img{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
 .price.best div:first-child{color:var(--accent);font-weight:600}
 h2{font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:-.01em;margin:16px 0 4px}
 
-.bar{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);z-index:10;transform:translateY(110%);transition:transform .2s}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);z-index:10;transform:translateY(110%);transition:transform .25s var(--ease-out)}
 .bar.show{transform:none}
 .bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px}
 .bar p{margin:0;font-size:14px;color:var(--muted)}
@@ -116,7 +117,7 @@ h2{font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:-.01
 
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:20;display:none}
 .scrim.show{display:block}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--surface);z-index:21;transform:translateX(105%);transition:transform .22s;display:flex;flex-direction:column}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--surface);z-index:21;transform:translateX(105%);transition:transform .32s var(--ease-drawer);display:flex;flex-direction:column}
 .drawer.show{transform:none}
 .dhead{display:flex;justify-content:space-between;align-items:center;padding:16px;border-bottom:1px solid var(--line)}
 .dhead h3{margin:0;font-family:var(--display);font-weight:800;font-size:20px}
@@ -230,8 +231,8 @@ footer .flogo{width:140px;aspect-ratio:1499/251;background:linear-gradient(90deg
 .folders{display:none;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;padding:4px 0 16px}
 .folders.show{display:grid}
 .folder{position:relative;border:0;padding:0;border-radius:14px;overflow:hidden;aspect-ratio:4/3;cursor:pointer;background:var(--ink);text-align:left;color:#fff}
-.folder img{width:100%;height:100%;object-fit:cover;display:block;opacity:.85;transition:transform .4s}
-.folder:hover img{transform:scale(1.04)}
+.folder img{width:100%;height:100%;object-fit:cover;display:block;opacity:.85;transition:transform .3s var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.folder:hover img{transform:scale(1.04)}}
 .folder .fcap{position:absolute;inset:auto 0 0 0;padding:34px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.8))}
 .folder .fcap b{display:block;font-family:var(--display);font-weight:800;font-size:17px}
 .folder .fcap span{font-size:13px;opacity:.9}
@@ -270,10 +271,42 @@ footer .flogo{width:140px;aspect-ratio:1499/251;background:linear-gradient(90deg
 .promo .go{text-decoration:underline;font-weight:700}
 #sessions{padding-top:20px}
 #sessions .ses{border:2px solid var(--accent);box-shadow:0 10px 30px rgba(255,90,31,.15)}
-@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+@media (prefers-reduced-motion: reduce){*{transition-property:opacity!important}}
+
+/* ---------- Moviment (Emil Kowalski: transform/opacity, ease-out fort, reduced-motion inclòs) ---------- */
+/* Portada: el logo es revela d'esquerra a dreta i el lema puja just després. Només una vegada, en entrar. */
+.cover .logo{animation:logoIn .7s var(--ease-in-out) .15s both}
+.cover .tag{animation:riseIn .5s var(--ease-out) .55s both}
+@keyframes logoIn{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes riseIn{from{opacity:0;transform:translateY(10px)}}
+/* Seccions que apareixen en fer scroll, una sola vegada (només si hi ha JS) */
+.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .5s var(--ease-out),transform .5s var(--ease-out)}
+.js .reveal.in{opacity:1;transform:none}
+/* Fotos: entren suaument quan acaben de carregar, en lloc d'aparèixer de cop */
+.ph img,.slide img,.folder img{transition-property:transform,opacity}
+.ph img{opacity:0;transition:opacity .25s var(--ease-out),transform .3s var(--ease-out)}
+.ph img.ld{opacity:1}
+@media (hover:hover) and (pointer:fine){.ph:hover img{transform:scale(1.03)}}
+/* Graella: entrada esglaonada quan canvies d'esport o de carpeta (no quan escrius un dorsal) */
+.grid.enter .cell{animation:cellIn .3s var(--ease-out) both;animation-delay:calc(min(var(--i),11) * 35ms)}
+@keyframes cellIn{from{opacity:0;transform:translateY(8px)}}
+/* Resposta al tocar: tot el que es pot prémer s'enfonsa una mica */
+.cta,.ev,.folder,.slide,.ph,.sel,.allbtn{transition:transform .16s var(--ease-out)}
+.cta:active,.ev:active,.folder:active,.slide:active,.ph:active,.sel:active,.allbtn:active{transform:scale(.97)}
+/* Visor de fotos: s'obre amb un fos i la foto creix des del 96 % */
+.lb.show{animation:lbFade .2s var(--ease-out)}
+.lb.show img{animation:lbImg .25s var(--ease-out)}
+@keyframes lbFade{from{opacity:0}}
+@keyframes lbImg{from{opacity:0;transform:scale(.96)}}
+@media (prefers-reduced-motion: reduce){
+  .cover .logo,.cover .tag,.grid.enter .cell,.lb.show,.lb.show img{animation-name:fadeOnly}
+  .js .reveal{transform:none}
+}
+@keyframes fadeOnly{from{opacity:0}}
 </style>
 </head>
 <body>
+<script>document.documentElement.classList.add("js")</script>
 <a class="promo" href="#sessions" id="promo" data-goatcounter-click="banda-pack-nadal" data-goatcounter-title="Clic a la banda del Pack de Nadal"><span class="in"><b>Pack de Nadal</b><span id="promoTxt">Regala-li el seu millor partit · 20 fotos editades</span><span class="cd" id="promoCd" hidden></span><span class="go">Reserva ara →</span></span></a>
 <section class="cover" aria-label="unsolclik, fotografia esportiva">
   <div class="bg on" style="background-image:url(fotos/portada-futbol.jpg);background-position:center 55%"></div>
@@ -641,11 +674,12 @@ function renderGrid(){
                     : `<p>Cap foto amb el dorsal <strong>${state.q}</strong> encara. Si hi has corregut, escriu-nos i la busquem a mà.</p>`;
   } else f=`<p><strong>${list.length} ${list.length===1?"foto":"fotos"}</strong>. Escriu el teu dorsal per veure només les teves.</p>`;
   $("found").innerHTML=f;
-  $("grid").innerHTML = list.length ? list.map(p=>`
-    <div class="cell ${c.has(p.id)?"on":""}">
-      <button class="ph" data-open="${p.id}" aria-label="Amplia la foto ${p.id}"><img loading="lazy" alt="Foto ${p.id}, ${p.point}" src="${drawPhoto(state.ev,p,400,500)}"><span class="meta">${p.dorsals.length?"#"+p.dorsals.join(" · #")+" · ":""}${p.point}</span></button>
+  $("grid").innerHTML = list.length ? list.map((p,i)=>`
+    <div class="cell ${c.has(p.id)?"on":""}" style="--i:${i}">
+      <button class="ph" data-open="${p.id}" aria-label="Amplia la foto ${p.id}"><img loading="lazy" alt="Foto ${p.id}, ${p.point}" src="${drawPhoto(state.ev,p,400,500)}" onload="this.classList.add('ld')" onerror="this.classList.add('ld')"><span class="meta">${p.dorsals.length?"#"+p.dorsals.join(" · #")+" · ":""}${p.point}</span></button>
       <button class="sel" data-sel="${p.id}" aria-pressed="${c.has(p.id)}" aria-label="${c.has(p.id)?"Treu":"Afegeix"} la foto ${p.id}">${c.has(p.id)?"✓":"+"}</button>
     </div>`).join("") : `<div class="empty">No hi ha fotos amb aquests filtres.</div>`;
+  const g=$("grid"); g.classList.remove("enter"); if(state.enter){ void g.offsetWidth; g.classList.add("enter"); state.enter=false; }
   const ab=$("allBtn"); if(ab) ab.onclick=()=>takeAll();
 }
 const evWord=()=> state.ev.sport==="foot"?"número":"dorsal";
@@ -842,8 +876,8 @@ $("lb").addEventListener("touchend",e=>{ if(tx===null) return; const dx=e.change
 
 function gc(path,title){ try{ if(window.goatcounter&&window.goatcounter.count) window.goatcounter.count({path:path,title:title,event:true}); }catch(_){} }
 const slug=t=>String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-$("events").onclick=e=>{ const b=e.target.closest(".ev"); if(!b) return; state.ev=EVENTS.find(x=>x.id===b.dataset.id); state.point=null; state.q=""; $("dorsal").value=""; renderAll(); gc("esport-"+state.ev.id,"Esport: "+state.ev.name); };
-$("folders").onclick=e=>{ const b=e.target.closest("[data-folder]"); if(!b) return; state.point= state.point===b.dataset.folder? null : b.dataset.folder; if(state.point) gc("carpeta-"+state.ev.id+"-"+slug(state.point),"Carpeta: "+state.ev.name+" · "+state.point); renderHead(); renderGrid(); document.querySelector(".tools").scrollIntoView({behavior:reduce?"auto":"smooth"}); };
+$("events").onclick=e=>{ const b=e.target.closest(".ev"); if(!b) return; state.ev=EVENTS.find(x=>x.id===b.dataset.id); state.enter=true; state.point=null; state.q=""; $("dorsal").value=""; renderAll(); gc("esport-"+state.ev.id,"Esport: "+state.ev.name); };
+$("folders").onclick=e=>{ const b=e.target.closest("[data-folder]"); if(!b) return; state.point= state.point===b.dataset.folder? null : b.dataset.folder; state.enter=true; if(state.point) gc("carpeta-"+state.ev.id+"-"+slug(state.point),"Carpeta: "+state.ev.name+" · "+state.point); renderHead(); renderGrid(); document.querySelector(".tools").scrollIntoView({behavior:reduce?"auto":"smooth"}); };
 $("chips").onclick=e=>{ const b=e.target.closest(".chip"); if(!b) return; state.point=b.dataset.p||null; renderHead(); renderGrid(); };
 $("dorsal").oninput=e=>{ e.target.value=e.target.value.replace(/\D/g,"").slice(0,5); state.q=e.target.value; renderGrid(); };
 $("clear").onclick=()=>{ $("dorsal").value=""; state.q=""; renderGrid(); $("dorsal").focus(); };
@@ -888,6 +922,11 @@ function renderStory(){ // exemple del marc per a històries que rep qui compart
 }
 function pickHash(){ if(location.hash==="#jb"){ state.ev=EVENTS.find(x=>x.id==="fut"); state.point="Juvenil B"; state.q=""; $("dorsal").value=""; renderAll(); return; } const e=EVENTS.find(x=>x.id===location.hash.slice(1)); if(e && e!==state.ev){ state.ev=e; state.point=null; state.q=""; $("dorsal").value=""; renderAll(); } }
 window.addEventListener("hashchange",pickHash); pickHash();
+(function(){ let els=[...document.querySelectorAll(".sec2,.car,.hero")].filter(el=>el.getBoundingClientRect().top>innerHeight);
+  els.forEach(el=>el.classList.add("reveal")); let tick=false;
+  const check=()=>{ tick=false; els=els.filter(el=>{ if(el.getBoundingClientRect().top<innerHeight-60){ el.classList.add("in"); return false; } return true; }); if(!els.length) removeEventListener("scroll",onS); };
+  const onS=()=>{ if(!tick){ tick=true; requestAnimationFrame(check); } };
+  addEventListener("scroll",onS,{passive:true}); addEventListener("hashchange",()=>requestAnimationFrame(check)); })();
 function showQR(ev){ const url=`${CONFIG.siteUrl}#${ev.id}`; $("qrTitle").textContent="QR · "+ev.name; $("qrUrl").textContent=url; $("qr").innerHTML="";
   if(window.QRCode) new QRCode($("qr"),{text:url,width:220,height:220,correctLevel:QRCode.CorrectLevel.M}); else $("qr").textContent="No s'ha pogut generar el QR.";
   $("qrEvents").innerHTML=EVENTS.map(e=>`<button class="chip" data-qr="${e.id}" aria-pressed="${e===ev}">${e.name}</button>`).join(""); $("qrModal").classList.add("show"); }
