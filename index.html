@@ -281,7 +281,9 @@ h2{font-family:var(--display);font-weight:900;font-size:clamp(26px,3.6vw,38px);l
 .lead{font-size:clamp(16px,1.6vw,18px)}
 /* Portada a pantalla completa amb cercador */
 .cover{height:auto;min-height:min(86svh,760px)}
-@media (max-width:760px){.cover{min-height:min(74svh,600px)}.cover .bg{background-position:var(--mx,50%) center!important;transform:none!important}.cover .bg.nomob{display:none}}
+.cover .bg.mob{display:none}
+@media (max-width:760px){.cover::after{background:linear-gradient(180deg,rgba(0,0,0,.15) 0%,rgba(0,0,0,0) 28%,rgba(0,0,0,.6) 55%,rgba(0,0,0,.88) 100%)}}
+@media (max-width:760px){.cover{min-height:min(86svh,760px)}.cover .bg{display:none}.cover .bg.mob{display:block;transform:none}.cover .bg.mob.on{transform:none}}
 @media (min-width:761px){.cover{min-height:clamp(520px,64vw,720px)}}
 .cover .wrap{min-height:inherit;gap:14px}
 .cover .logo{width:clamp(250px,52vw,620px)}
@@ -385,6 +387,9 @@ html,body{overflow-x:clip}
   <div class="bg nomob" style="background-image:url(fotos/portada-trail.jpg);background-position:55% 60%;--mx:57%"></div>
   <div class="bg" style="background-image:url(fotos/portada-ciclocros.jpg);background-position:center 60%;--mx:42%"></div>
   <div class="bg" style="background-image:url(fotos/portada-sala.jpg);background-position:center 55%;--mx:72%"></div>
+  <div class="bg mob" style="background-image:url(fotos/portada-m-13.jpg);background-position:center 30%"></div>
+  <div class="bg mob" style="background-image:url(fotos/portada-m-porter.jpg);background-position:40% 28%"></div>
+  <div class="bg mob" style="background-image:url(fotos/portada-m-trail.jpg);background-position:55% center"></div>
   <div class="wrap">
     <div class="logo" role="img" aria-label="unsolclik."></div>
     <div class="tag">Un sol clic, al moment perfecte · Fotografia esportiva</div>
@@ -940,6 +945,7 @@ $("track").onclick=e=>{
 
 /* ---------- portada: fos encadenat entre les fotos en blanc i negre ---------- */
 (()=>{ const bgs=[...document.querySelectorAll(".cover .bg")].filter(b=>getComputedStyle(b).display!=="none"); let i=0;
+  bgs.forEach((b,k)=>b.classList.toggle("on",k===0));
   if(reduce || bgs.length<2) return;
   setInterval(()=>{ if(document.hidden) return; bgs[i].classList.remove("on"); i=(i+1)%bgs.length; bgs[i].classList.add("on"); },5500);
 })();
