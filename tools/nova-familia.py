@@ -4,11 +4,14 @@
 Ús:  python3 tools/nova-familia.py "Família Garcia" /ruta/a/les/fotos [--pick 20] [--dies 5]
 
 - Redueix les fotos a 1400 px i hi posa la marca d'aigua unsolclik (vista prèvia).
-- Les desa a fotos/families/<codi>/01.jpg, 02.jpg...
-- Afegeix la família a families.js i t'escriu l'enllaç per enviar.
-Requereix: pip install pillow
+- Les XIFRA amb el codi (AES-GCM): al repositori públic només hi ha fitxers il·legibles.
+  Sense el codi ningú pot veure les fotos ni el nom de la família.
+- Les desa a fotos/families/<id>/ (l'id surt del codi, però no permet saber-lo).
+- NO s'afegeix res a families.js. T'escriu el codi i l'enllaç per enviar.
+Requereix: pip install pillow cryptography
 """
-import argparse, datetime, os, re, secrets, sys, unicodedata
+import argparse, datetime, hashlib, io, json, os, re, secrets, sys, unicodedata
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -25,6 +28,19 @@ def font(size):
               "C:/Windows/Fonts/arialbd.ttf"]:
         if os.path.exists(f): return ImageFont.truetype(f, size)
     return ImageFont.load_default()
+
+SALT = b"unsolclik-tria-v1"
+ALPHA = "abcdefghjkmnpqrstuvwxyz23456789"   # sense lletres que es confonen (i, l, o, 0, 1)
+
+def keyof(code):
+    return hashlib.pbkdf2_hmac("sha256", code.encode(), SALT, 150000, 32)
+
+def dirof(code):
+    return hashlib.sha256(("dir:" + code).encode()).hexdigest()[:24]
+
+def enc(key, data):
+    iv = secrets.token_bytes(12)
+    return iv + AESGCM(key).encrypt(iv, data, None)
 
 def watermark(src, dst, logo):
     im = ImageOps.exif_transpose(Image.open(src)).convert("RGB")
@@ -49,7 +65,8 @@ def watermark(src, dst, logo):
     tw2 = d.textlength(txt, font=f)
     d.text(((W - tw2) / 2, (H + c.height) / 2 + short * .03), txt, font=f, fill=(255, 255, 255, 190))
     out = Image.alpha_composite(im.convert("RGBA"), layer).convert("RGB")
-    out.save(dst, quality=84, optimize=True, progressive=True)
+    b = io.BytesIO(); out.save(b, "JPEG", quality=84, optimize=True, progressive=True)
+    return b.getvalue()
 
 def main():
     ap = argparse.ArgumentParser()
@@ -58,20 +75,23 @@ def main():
     a = ap.parse_args()
     files = sorted(f for f in os.listdir(a.carpeta) if f.lower().endswith((".jpg", ".jpeg", ".png", ".webp")))
     if not files: sys.exit("No hi ha fotos a la carpeta.")
-    code = slug(a.nom) + "-" + secrets.token_hex(3)
-    out = os.path.join(ROOT, "fotos", "families", code); os.makedirs(out)
+    code = "".join(secrets.choice(ALPHA) for _ in range(4)) + "-" + "".join(secrets.choice(ALPHA) for _ in range(4)) \
+           + "-" + "".join(secrets.choice(ALPHA) for _ in range(4))
+    key = keyof(code)
+    out = os.path.join(ROOT, "fotos", "families", dirof(code)); os.makedirs(out)
     logo = Image.open(LOGO).convert("RGBA")
     names = []
     for i, f in enumerate(files, 1):
-        n = f"{i:02d}.jpg"; watermark(os.path.join(a.carpeta, f), os.path.join(out, n), logo); names.append(n)
-        print(f"  {n}  ←  {f}")
+        n = f"{i:02d}.bin"
+        open(os.path.join(out, n), "wb").write(enc(key, watermark(os.path.join(a.carpeta, f), None, logo)))
+        names.append(n); print(f"  {i:02d}  <-  {f}")
     deadline = (datetime.date.today() + datetime.timedelta(days=a.dies)).isoformat()
-    entry = (f'\n  ,"{code}": {{\n    name: "{a.nom}",\n    pick: {a.pick},\n    deadline: "{deadline}",\n'
-             f'    folder: "fotos/families/{code}",\n    photos: [{",".join(chr(34)+n+chr(34) for n in names)}]\n  }}')
-    js = os.path.join(ROOT, "families.js"); s = open(js, encoding="utf-8").read()
-    mark = "// NOVES FAMÍLIES A SOTA"
-    s = s.replace(mark, mark + entry, 1); open(js, "w", encoding="utf-8").write(s)
-    print(f"\n{len(names)} fotos. Data límit: {deadline}\nEnllaç per a la família:\n  {SITE}tria.html#{code}")
+    meta = {"name": a.nom, "pick": a.pick, "deadline": deadline, "photos": names}
+    open(os.path.join(out, "meta.bin"), "wb").write(enc(key, json.dumps(meta, ensure_ascii=False).encode()))
+    print(f"\n{len(names)} fotos xifrades. Data límit: {deadline}")
+    print(f"Codi de la galeria:  {code}")
+    print(f"Enllaç per a la família:\n  {SITE}tria.html#{code}")
+    print("Guarda el codi: no es desa enlloc i sense ell no es poden obrir les fotos.")
 
 if __name__ == "__main__":
     main()

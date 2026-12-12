@@ -92,12 +92,48 @@ h1{font-family:var(--display);font-weight:900;font-size:clamp(28px,5vw,42px);lin
   var fam = F[code];
   var app = document.getElementById("app");
 
-  if(!fam){
-    app.innerHTML = '<h1>Galeria privada</h1><div class="empty">No trobem aquesta galeria. Revisa l\'enllaç que t\'he enviat o escriu-me per <a href="https://wa.me/'+C.whatsapp+'">WhatsApp</a>.</div>';
-    return;
+  function notFound(){
+    app.innerHTML = '<h1>Galeria privada</h1><div class="empty">No trobem aquesta galeria. Revisa el codi o l\'enllaç que t\'he enviat, o escriu-me per <a href="https://wa.me/'+C.whatsapp+'">WhatsApp</a>.</div>';
   }
 
-  var pick = fam.pick || C.pick, folder = fam.folder.replace(/\/$/, ""), photos = fam.photos;
+  // Galeries xifrades: fotos/families/<id>/meta.bin i 01.bin, 02.bin... (AES-GCM, clau = codi)
+  var SALT = "unsolclik-tria-v1", te = new TextEncoder();
+  function hex(buf){ return Array.from(new Uint8Array(buf)).map(function(b){ return b.toString(16).padStart(2,"0"); }).join(""); }
+  function dec(key, buf){ return crypto.subtle.decrypt({name:"AES-GCM", iv:buf.slice(0,12)}, key, buf.slice(12)); }
+  function get(url){ return fetch(url, {cache:"no-store"}).then(function(r){ if(!r.ok) throw 0; return r.arrayBuffer(); }); }
+  function loadEnc(code){
+    var dir;
+    return crypto.subtle.digest("SHA-256", te.encode("dir:" + code)).then(function(h){
+      dir = "fotos/families/" + hex(h).slice(0,24) + "/";
+      return crypto.subtle.importKey("raw", te.encode(code), "PBKDF2", false, ["deriveKey"]);
+    }).then(function(base){
+      return crypto.subtle.deriveKey({name:"PBKDF2", salt:te.encode(SALT), iterations:150000, hash:"SHA-256"},
+        base, {name:"AES-GCM", length:256}, false, ["decrypt"]);
+    }).then(function(key){
+      return get(dir + "meta.bin").then(function(b){ return dec(key, b); }).then(function(m){
+        var fam = JSON.parse(new TextDecoder().decode(m));
+        var cache = {};
+        fam.fetch = function(i){
+          if(!cache[i]) cache[i] = get(dir + fam.photos[i]).then(function(b){ return dec(key, b); })
+            .then(function(img){ return URL.createObjectURL(new Blob([img], {type:"image/jpeg"})); });
+          return cache[i];
+        };
+        return fam;
+      });
+    });
+  }
+
+  if(fam){
+    var fold = fam.folder.replace(/\/$/, "");
+    fam.fetch = function(i){ return Promise.resolve(fold + "/" + fam.photos[i]); };
+    run(fam);
+  } else if(code && window.crypto && crypto.subtle){
+    app.innerHTML = '<h1>Galeria privada</h1><div class="empty">Obrint la galeria…</div>';
+    loadEnc(code.toLowerCase()).then(run, notFound);
+  } else notFound();
+
+  function run(fam){
+  var pick = fam.pick || C.pick, photos = fam.photos;
   var key = "tria-" + code, sel = [];
   try{ sel = JSON.parse(localStorage.getItem(key) || "[]").filter(function(i){return i < photos.length}); }catch(e){}
   var allOn = false, filter = "all", vi = 0;
@@ -121,11 +157,19 @@ h1{font-family:var(--display);font-weight:900;font-size:clamp(28px,5vw,42px);lin
   photos.forEach(function(p, i){
     var t = document.createElement("div");
     t.className = "tile"; t.dataset.i = i;
-    t.innerHTML = '<img loading="lazy" src="' + folder + '/' + p + '" alt="Foto ' + (i+1) + '"><button class="zoom" aria-label="Veure la foto ' + (i+1) + ' gran"></button><span class="num">#' + pad(i+1) + '</span><button class="pick" aria-label="Tria la foto ' + (i+1) + '"></button>';
+    t.innerHTML = '<img alt="Foto ' + (i+1) + '"><button class="zoom" aria-label="Veure la foto ' + (i+1) + ' gran"></button><span class="num">#' + pad(i+1) + '</span><button class="pick" aria-label="Tria la foto ' + (i+1) + '"></button>';
     t.querySelector(".pick").onclick = function(e){ e.stopPropagation(); toggle(i); };
     t.querySelector(".zoom").onclick = function(){ open(i); };
     grid.appendChild(t);
   });
+  // carrega les fotos de 4 en 4 (les xifrades es desxifren al teu mòbil)
+  var imgs = grid.querySelectorAll("img"), next = 0;
+  function pump(){
+    if(next >= photos.length) return;
+    var i = next++;
+    fam.fetch(i).then(function(u){ imgs[i].src = u; }, function(){}).then(pump);
+  }
+  for(var w = 0; w < 4; w++) pump();
 
   app.querySelectorAll(".chip").forEach(function(b){
     b.onclick = function(){
@@ -162,7 +206,7 @@ h1{font-family:var(--display);font-weight:900;font-size:clamp(28px,5vw,42px);lin
     try{ localStorage.setItem(key, JSON.stringify(sel)); }catch(e){}
     render();
   }
-  function open(i){ vi = i; document.getElementById("vimg").src = folder + "/" + photos[i]; updView(); view.classList.add("on"); }
+  function open(i){ vi = i; var v = document.getElementById("vimg"); v.removeAttribute("src"); fam.fetch(i).then(function(u){ if(vi === i) v.src = u; }); updView(); view.classList.add("on"); }
   function updView(){
     var b = document.getElementById("vsel"), on = sel.indexOf(vi) >= 0;
     b.textContent = on ? "✓ Triada · #" + pad(vi+1) : "Tria aquesta · #" + pad(vi+1);
@@ -216,6 +260,7 @@ h1{font-family:var(--display);font-weight:900;font-size:clamp(28px,5vw,42px);lin
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
 
   render();
+  }
   window.addEventListener("hashchange", function(){ location.reload(); });
 })();
 </script>

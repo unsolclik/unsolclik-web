@@ -9,5 +9,5 @@ Publicada amb GitHub Pages.
 
 ## Galeries privades per famílies (Pack Nadal)
 - Pàgina: `tria.html#CODI` (no indexada a Google). Demo: `tria.html#demo`.
-- Nova família: `python3 tools/nova-familia.py "Família Garcia" /carpeta/fotos` → posa marca d'aigua, afegeix-la a `families.js` i et dona l'enllaç.
+- Nova família: `python3 tools/nova-familia.py "Família Garcia" /carpeta/fotos` → posa marca d'aigua, xifra les fotos amb un codi i et dona el codi i l'enllaç. Les fotos queden il·legibles sense el codi (no es desa enlloc: guarda-te'l).
 - Preus a `families.js` (TRIA_CONFIG): 20 incloses, 2 € extra, +20 € totes.
