@@ -42,9 +42,12 @@ def enc(key, data):
     iv = secrets.token_bytes(12)
     return iv + AESGCM(key).encrypt(iv, data, None)
 
-def watermark(src, dst, logo):
+def watermark(src, dst, logo, mida=1400):
     im = ImageOps.exif_transpose(Image.open(src)).convert("RGB")
-    im.thumbnail((1400, 1400), Image.LANCZOS)
+    im.thumbnail((mida, mida), Image.LANCZOS)
+    if logo is None:
+        b = io.BytesIO(); im.save(b, "JPEG", quality=85, optimize=True, progressive=True)
+        return b.getvalue()
     W, H = im.size; short = min(W, H)
     layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     # mosaic diagonal suau
@@ -72,21 +75,27 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("nom"); ap.add_argument("carpeta")
     ap.add_argument("--pick", type=int, default=20); ap.add_argument("--dies", type=int, default=5)
+    ap.add_argument("--codi", help="prefix del codi (p. ex. nadal003): s'hi afegeixen 4 caràcters a l'atzar")
+    ap.add_argument("--mode", choices=["tria", "descarta"], default="tria",
+                    help="tria = trien les que volen (vista prèvia); descarta = fotos finals, marquen les que NO volen")
+    ap.add_argument("--sense-marca", action="store_true", help="sense marca d'aigua (les fotos es veuen però no es poden baixar)")
+    ap.add_argument("--mida", type=int, default=1400, help="costat llarg de la vista (px)")
     a = ap.parse_args()
     files = sorted(f for f in os.listdir(a.carpeta) if f.lower().endswith((".jpg", ".jpeg", ".png", ".webp")))
     if not files: sys.exit("No hi ha fotos a la carpeta.")
-    code = "".join(secrets.choice(ALPHA) for _ in range(4)) + "-" + "".join(secrets.choice(ALPHA) for _ in range(4)) \
-           + "-" + "".join(secrets.choice(ALPHA) for _ in range(4))
+    rnd = lambda n: "".join(secrets.choice(ALPHA) for _ in range(n))
+    code = (re.sub(r"[^a-z0-9]", "", a.codi.lower()) + "-" + rnd(4)) if a.codi else rnd(4) + "-" + rnd(4) + "-" + rnd(4)
     key = keyof(code)
     out = os.path.join(ROOT, "fotos", "families", dirof(code)); os.makedirs(out)
     logo = Image.open(LOGO).convert("RGBA")
     names = []
     for i, f in enumerate(files, 1):
         n = f"{i:02d}.bin"
-        open(os.path.join(out, n), "wb").write(enc(key, watermark(os.path.join(a.carpeta, f), None, logo)))
+        open(os.path.join(out, n), "wb").write(enc(key, watermark(os.path.join(a.carpeta, f), None, None if a.sense_marca else logo, a.mida)))
         names.append(n); print(f"  {i:02d}  <-  {f}")
     deadline = (datetime.date.today() + datetime.timedelta(days=a.dies)).isoformat()
-    meta = {"name": a.nom, "pick": a.pick, "deadline": deadline, "photos": names}
+    meta = {"name": a.nom, "pick": a.pick, "deadline": deadline, "photos": names, "mode": a.mode,
+            "files": files, "watermark": not a.sense_marca}
     open(os.path.join(out, "meta.bin"), "wb").write(enc(key, json.dumps(meta, ensure_ascii=False).encode()))
     print(f"\n{len(names)} fotos xifrades. Data límit: {deadline}")
     print(f"Codi de la galeria:  {code}")

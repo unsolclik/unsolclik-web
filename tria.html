@@ -48,7 +48,14 @@ h1{font-family:var(--display);font-weight:900;font-size:clamp(28px,5vw,42px);lin
 .send:disabled{opacity:.4;cursor:not-allowed}
 .view{position:fixed;inset:0;background:rgba(12,12,12,.96);z-index:20;display:none;flex-direction:column;align-items:center;justify-content:center;padding:16px}
 .view.on{display:flex}
-.view img{max-width:100%;max-height:calc(100vh - 150px);object-fit:contain;border-radius:6px}
+.view img{max-width:100%;max-height:calc(100vh - 150px);object-fit:contain;border-radius:6px;pointer-events:none}
+.tile img{pointer-events:none}
+.d .tile.sel{border-color:#b3261e}
+.d .tile.sel img{opacity:.35;filter:grayscale(1)}
+.d .tile.sel .pick{background:#b3261e;border-color:#b3261e}
+.d .view .vsel.done{background:#b3261e}
+.d .meter,.d .allopt{display:none}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .view .ctl{display:flex;gap:10px;margin-top:14px;align-items:center;color:#fff}
 .view button{border:0;border-radius:999px;padding:10px 18px;background:#2a2725;color:#fff}
 .view .vsel{background:var(--accent);font-weight:700}
@@ -133,7 +140,9 @@ h1{font-family:var(--display);font-weight:900;font-size:clamp(28px,5vw,42px);lin
   } else notFound();
 
   function run(fam){
-  var pick = fam.pick || C.pick, photos = fam.photos;
+  var pick = fam.pick || C.pick, photos = fam.photos, D = fam.mode === "descarta";
+  if(D) document.body.classList.add("d");
+  document.addEventListener("dragstart", function(e){ e.preventDefault(); });
   var key = "tria-" + code, sel = [];
   try{ sel = JSON.parse(localStorage.getItem(key) || "[]").filter(function(i){return i < photos.length}); }catch(e){}
   var allOn = false, filter = "all", vi = 0;
@@ -141,15 +150,22 @@ h1{font-family:var(--display);font-weight:900;font-size:clamp(28px,5vw,42px);lin
   var dl = fam.deadline ? new Date(fam.deadline + "T23:59:00") : null;
   var dlTxt = dl ? dl.toLocaleDateString("ca-ES", {day:"numeric", month:"long"}) : (C.days + " dies");
 
-  app.innerHTML =
+  app.innerHTML = D ? (
+    '<h1>Hola, ' + esc(fam.name) + '!</h1>' +
+    '<p class="lead">Aquí tens les <b>' + photos.length + ' fotos</b> del vostre Pack de Nadal, ja editades. Mireu-les amb calma i marqueu les que <b>no</b> vulgueu. Totes les altres us les entrego en alta resolució.</p>' +
+    '<ul class="steps"><li><b>1</b> Toca la foto per veure-la gran</li><li><b>2</b> Toca la ✕ de les que no vols</li><li><b>3</b> Envia\'m la tria per WhatsApp</li></ul>' +
+    '<p class="prices">Tens fins al <b>' + dlTxt + '</b>. Si no em dius res, us les entrego totes.</p>' +
+    '<div class="filters"><button class="chip on" data-f="all">Totes (' + photos.length + ')</button><button class="chip" data-f="sel">Descartades (<span id="nsel">0</span>)</button></div>' +
+    '<div class="grid" id="grid"></div>' +
+    '<p class="note">Galeria privada: només la pot veure qui té el codi. Les fotos d\'aquesta pàgina són per mirar-les i no es poden descarregar; els originals en alta resolució us els envio jo.</p>'
+  ) : (
     '<h1>Hola, ' + esc(fam.name) + '!</h1>' +
     '<p class="lead">Aquí tens les fotos de la sessió. Tria les <b>' + pick + '</b> que més t\'agradin i te les entrego editades a mà, en alta resolució i sense marca d\'aigua.</p>' +
     '<ul class="steps"><li><b>1</b> Toca el cercle per triar</li><li><b>2</b> Toca la foto per veure-la gran</li><li><b>3</b> Envia la selecció per WhatsApp</li></ul>' +
     '<p class="prices">Tens fins al <b>' + dlTxt + '</b>. En vols més? <b>' + C.extra + ' €</b> per foto extra, o <b>+' + C.all + ' €</b> per quedar-te-les totes (' + photos.length + ').</p>' +
     '<div class="filters"><button class="chip on" data-f="all">Totes (' + photos.length + ')</button><button class="chip" data-f="sel">Triades (<span id="nsel">0</span>)</button></div>' +
     '<div class="grid" id="grid"></div>' +
-    '<p class="note">Les fotos d\'aquesta pàgina són una vista prèvia amb marca d\'aigua. L\'original s\'entrega sense marques. Si no m\'envies res abans de la data, faré jo la tria.</p>';
-
+    '<p class="note">Les fotos d\'aquesta pàgina són una vista prèvia amb marca d\'aigua. L\'original s\'entrega sense marques. Si no m\'envies res abans de la data, faré jo la tria.</p>');
   document.getElementById("allp").textContent = C.all;
   document.getElementById("bar").hidden = false;
 
@@ -157,7 +173,7 @@ h1{font-family:var(--display);font-weight:900;font-size:clamp(28px,5vw,42px);lin
   photos.forEach(function(p, i){
     var t = document.createElement("div");
     t.className = "tile"; t.dataset.i = i;
-    t.innerHTML = '<img alt="Foto ' + (i+1) + '"><button class="zoom" aria-label="Veure la foto ' + (i+1) + ' gran"></button><span class="num">#' + pad(i+1) + '</span><button class="pick" aria-label="Tria la foto ' + (i+1) + '"></button>';
+    t.innerHTML = '<img alt="Foto ' + (i+1) + '"><button class="zoom" aria-label="Veure la foto ' + (i+1) + ' gran"></button><span class="num">#' + pad(i+1) + '</span><button class="pick" aria-label="' + (D ? "No vull" : "Tria") + ' la foto ' + (i+1) + '"></button>';
     t.querySelector(".pick").onclick = function(e){ e.stopPropagation(); toggle(i); };
     t.querySelector(".zoom").onclick = function(){ open(i); };
     grid.appendChild(t);
@@ -209,7 +225,8 @@ h1{font-family:var(--display);font-weight:900;font-size:clamp(28px,5vw,42px);lin
   function open(i){ vi = i; var v = document.getElementById("vimg"); v.removeAttribute("src"); fam.fetch(i).then(function(u){ if(vi === i) v.src = u; }); updView(); view.classList.add("on"); }
   function updView(){
     var b = document.getElementById("vsel"), on = sel.indexOf(vi) >= 0;
-    b.textContent = on ? "✓ Triada · #" + pad(vi+1) : "Tria aquesta · #" + pad(vi+1);
+    if(D) b.textContent = on ? "✕ Descartada · #" + pad(vi+1) : "No la vull · #" + pad(vi+1);
+    else b.textContent = on ? "✓ Triada · #" + pad(vi+1) : "Tria aquesta · #" + pad(vi+1);
     b.classList.toggle("done", on);
   }
 
@@ -224,10 +241,17 @@ h1{font-family:var(--display);font-weight:900;font-size:clamp(28px,5vw,42px);lin
     grid.querySelectorAll(".tile").forEach(function(t){
       var i = +t.dataset.i, k = sel.indexOf(i);
       t.classList.toggle("sel", k >= 0);
-      t.querySelector(".pick").textContent = k >= 0 ? "✓" : "";
+      t.querySelector(".pick").textContent = k >= 0 ? (D ? "✕" : "✓") : "";
       t.style.display = (filter === "sel" && k < 0) ? "none" : "";
     });
     document.getElementById("nsel").textContent = n;
+    if(D){
+      document.getElementById("count").innerHTML = (photos.length - n) + " <small>us quedeu · " + n + " descartades</small>";
+      document.getElementById("extra").textContent = n ? "Toca una foto descartada per recuperar-la." : "Marca amb la ✕ les que no vulguis. Si les vols totes, envia directament.";
+      document.getElementById("send").disabled = false;
+      document.getElementById("send").textContent = "Envia la tria";
+      return;
+    }
     document.getElementById("count").innerHTML = (allOn ? photos.length : n) + " / " + pick + " <small>" + (allOn ? "totes" : "triades") + "</small>";
     document.getElementById("meter").style.width = Math.min(100, (allOn ? 100 : n / pick * 100)) + "%";
     var ex = document.getElementById("extra");
@@ -245,6 +269,14 @@ h1{font-family:var(--display);font-weight:900;font-size:clamp(28px,5vw,42px);lin
   function send(){
     var c = cost(), nums = sel.slice().sort(function(a,b){return a-b}).map(function(i){ return "#" + pad(i+1); });
     var msg = "Hola Sergi! Soc " + fam.name + " (galeria " + code + ").\n\n";
+    if(D){
+      msg = "Hola Sergi! Som la família de la galeria " + code + ".\n\n";
+      msg += nums.length ? "No volem aquestes " + nums.length + " fotos: " + nums.join(", ") + "\nEns quedem les altres " + (photos.length - nums.length) + ".\n"
+                         : "Ens les quedem totes (" + photos.length + ")!\n";
+      msg += "\nGràcies!";
+      location.href = "https://wa.me/" + C.whatsapp + "?text=" + encodeURIComponent(msg);
+      return;
+    }
     if(allOn){
       msg += "Ens quedem TOTES les fotos de la galeria (" + photos.length + "): +" + C.all + " €.\n";
       if(nums.length) msg += "Les nostres preferides: " + nums.join(", ") + "\n";
