@@ -75,6 +75,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("nom"); ap.add_argument("carpeta")
     ap.add_argument("--pick", type=int, default=20); ap.add_argument("--dies", type=int, default=5)
+    ap.add_argument("--codi-exacte", help="fes servir exactament aquest codi (minúscules)")
     ap.add_argument("--codi", help="prefix del codi (p. ex. nadal003): s'hi afegeixen 4 caràcters a l'atzar")
     ap.add_argument("--mode", choices=["tria", "descarta"], default="tria",
                     help="tria = trien les que volen (vista prèvia); descarta = fotos finals, marquen les que NO volen")
@@ -84,7 +85,9 @@ def main():
     files = sorted(f for f in os.listdir(a.carpeta) if f.lower().endswith((".jpg", ".jpeg", ".png", ".webp")))
     if not files: sys.exit("No hi ha fotos a la carpeta.")
     rnd = lambda n: "".join(secrets.choice(ALPHA) for _ in range(n))
-    code = (re.sub(r"[^a-z0-9]", "", a.codi.lower()) + "-" + rnd(4)) if a.codi else rnd(4) + "-" + rnd(4) + "-" + rnd(4)
+    if a.codi_exacte: code = a.codi_exacte.strip().lower()
+    elif a.codi: code = re.sub(r"[^a-z0-9]", "", a.codi.lower()) + "-" + rnd(4)
+    else: code = rnd(4) + "-" + rnd(4) + "-" + rnd(4)
     key = keyof(code)
     out = os.path.join(ROOT, "fotos", "families", dirof(code)); os.makedirs(out)
     logo = Image.open(LOGO).convert("RGBA")
