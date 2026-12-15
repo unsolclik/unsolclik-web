@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /tria.html
+Disallow: /nova.html
+Disallow: /tools/
+
+Sitemap: https://unsolclik.cat/sitemap.xml
