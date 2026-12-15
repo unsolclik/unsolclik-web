@@ -6,7 +6,8 @@ window.TRIA_CONFIG = {
   pick: 20,          // fotos incloses al pack
   extra: 2,          // € per foto extra
   all: 20,           // € per quedar-se totes les de la galeria
-  days: 5            // dies per triar
+  days: 5,           // dies per triar
+  review: ""         // enllaç de ressenyes de Google (quan tinguis la fitxa). Buit = l'opinió arriba per WhatsApp
 };
 
 window.FAMILIES = {

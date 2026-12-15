@@ -500,6 +500,8 @@ footer{margin-top:clamp(72px,11vw,150px)!important;background:#0f0e0d!important}
 .fbig .mq-in{color:#fff;font-size:clamp(48px,9vw,140px);font-weight:600;letter-spacing:-.05em;animation-duration:30s}
 footer .flogo{width:min(60vw,520px)!important}
 @media (prefers-reduced-motion:reduce){.mq-in{animation:none}.pl{display:none}.cover .logo{animation:none;clip-path:none}.stmt .big span{color:var(--ink)}}
+.lnk.rv{border-color:var(--accent-ui);color:var(--accent-text)}
+footer .lnk.rv{border-color:var(--accent);color:var(--accent)}
 </style>
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://unsolclik.cat/#negoci", "name": "unsolclik", "alternateName": "unsolclik · Fotografia esportiva", "description": "Fotògraf esportiu a La Garriga: fotos de partits de futbol i futbol sala, curses de trail i ciclocròs. Galeries per dorsal, packs per a famílies i cobertura d'esdeveniments per a clubs i organitzadors.", "url": "https://unsolclik.cat/", "logo": "https://unsolclik.cat/marca/icona-512.png", "image": "https://unsolclik.cat/marca/compartir.jpg", "telephone": "+34639234492", "address": {"@type": "PostalAddress", "addressLocality": "La Garriga", "addressRegion": "Barcelona", "addressCountry": "ES"}, "areaServed": [{"@type": "City", "name": "La Garriga"}, {"@type": "City", "name": "Granollers"}, {"@type": "City", "name": "L'Ametlla del Vallès"}, {"@type": "City", "name": "Les Franqueses del Vallès"}, {"@type": "City", "name": "Cardedeu"}, {"@type": "City", "name": "Aiguafreda"}, {"@type": "City", "name": "Figaró-Montmany"}, {"@type": "City", "name": "Canovelles"}], "founder": {"@type": "Person", "name": "Sergi Segú", "jobTitle": "Fotògraf esportiu"}, "knowsAbout": ["Fotografia esportiva", "Futbol", "Futbol sala", "Trail running", "Ciclocròs"], "sameAs": ["https://www.instagram.com/unsolclik/"], "priceRange": "€€"}</script>
@@ -664,7 +666,7 @@ footer .flogo{width:min(60vw,520px)!important}
         <h2 style="margin:0">Hola, sóc el Sergi</h2>
         <p>Fotògraf esportiu. Busco el moment just: l'esforç a la pujada, la roda que entra al fang, la pilota abans del xut. Un sol clic, al moment perfecte.</p>
         <div class="tags"><span>Congost Trail Challenge</span><span>Ciclocròs La Garriga · Copa Catalana</span><span>Futbol amateur i base</span></div>
-        <div class="btnrow"><a class="lnk" id="igLink" href="#" rel="noopener">Instagram <span data-ig></span></a><button class="lnk" data-pack="event">Contacta</button></div>
+        <div class="btnrow"><a class="lnk" id="igLink" href="#" rel="noopener">Instagram <span data-ig></span></a><a class="lnk rv" id="reviewBtn" href="#" target="_blank" rel="noopener" data-goatcounter-click="opinio-web" data-goatcounter-title="Deixa la teva opinió (web)">★ Deixa la teva opinió</a><button class="lnk" data-pack="event">Contacta</button></div>
       </div>
     </div>
   </section>
@@ -679,7 +681,7 @@ footer .flogo{width:min(60vw,520px)!important}
       <button type="submit" data-goatcounter-click="entra-galeria" data-goatcounter-title="Entra a la galeria privada">Entra</button>
     </form>
   </div>
-    <div class="btnrow"><button class="lnk" data-pack="remove">Vols que retirem una foto teva?</button></div>
+    <div class="btnrow"><a class="lnk rv" id="reviewBtn2" href="#" target="_blank" rel="noopener" data-goatcounter-click="opinio-peu" data-goatcounter-title="Deixa la teva opinió (peu)">★ Deixa la teva opinió</a><button class="lnk" data-pack="remove">Vols que retirem una foto teva?</button></div>
     <details>
       <summary>Privacitat i drets d'imatge</summary>
       <p>Les fotos d'aquesta pàgina es fan en esdeveniments esportius públics perquè els participants les puguin veure i obtenir. Les publiquem en baixa resolució i amb marca d'aigua; els originals només es lliuren a qui els sol·licita.</p>
@@ -753,6 +755,7 @@ footer .flogo{width:min(60vw,520px)!important}
 const CONFIG = {
   whatsapp: "34639234492",
   email: "sergi.gs10@gmail.com",
+  review: "",                  // enllaç de ressenyes de Google (quan tinguis la fitxa). Buit = per WhatsApp
   instagram: "unsolclik",      // el teu usuari d'Instagram, sense @
   siteUrl: "https://unsolclik.cat/",   // adreça pública de la galeria (per als QR)
   prices: { single:6, full:25, fullLaunch:19, family:39, presale:15 },
@@ -1153,6 +1156,7 @@ document.addEventListener("keydown",e=>{ if(lbId&&e.key==="ArrowRight") stepLb(1
 function renderStatic(){
   document.querySelectorAll("[data-ig]").forEach(el=>el.textContent="@"+CONFIG.instagram);
   $("igLink").href=`https://www.instagram.com/${CONFIG.instagram}/`;
+  { const rv=CONFIG.review||`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent("Hola Sergi! La meva opinió sobre unsolclik: ")}`; ["reviewBtn","reviewBtn2"].forEach(id=>{ const el=$(id); if(el) el.href=rv; }); }
   if(CONFIG.avatar){ $("avatar").style.backgroundImage=`url(${CONFIG.avatar})`; $("avatar").textContent=""; }
   { const pr=document.getElementById("properes"); if(pr) pr.hidden=!UPCOMING.length; }
   $("upcoming").innerHTML=UPCOMING.map((u,i)=>`<div class="nextc"><div class="d">${u.when}</div><div><b>${u.name}</b><p>${u.note}</p></div><div class="acts"><button class="pri" data-pack="presale" data-up="${i}">Reserva les teves fotos</button><button data-pack="notify" data-up="${i}">Avisa'm quan surtin</button></div></div>`).join("") || `<p class="lead">Aviat anunciarem les properes curses.</p>`;
