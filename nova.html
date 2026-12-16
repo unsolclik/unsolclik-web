@@ -502,6 +502,73 @@ footer .flogo{width:min(60vw,520px)!important}
 @media (prefers-reduced-motion:reduce){.mq-in{animation:none}.pl{display:none}.cover .logo{animation:none;clip-path:none}.stmt .big span{color:var(--ink)}}
 .lnk.rv{border-color:var(--accent-ui);color:var(--accent-text)}
 footer .lnk.rv{border-color:var(--accent);color:var(--accent)}
+
+/* ===== Capa Godly: índex, rodet horitzontal, xifres, cursor ===== */
+section.sec2[aria-label="Moments destacats"]{display:none}
+.idx-sec{padding-top:clamp(80px,12vw,170px)}
+.idx{list-style:none;margin:clamp(20px,4vw,50px) 0 0;padding:0;border-top:1px solid var(--line)}
+.idx a{display:grid;grid-template-columns:48px 1fr auto 36px;align-items:center;gap:18px;padding:clamp(16px,2.2vw,28px) 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;transition:opacity .4s var(--ease-out)}
+.idx .n{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.idx .t{font-family:var(--display);font-weight:600;font-size:clamp(44px,8.4vw,132px);letter-spacing:-.055em;line-height:.88;transition:transform .55s var(--ease-out),color .3s}
+.idx .m{font-size:14px;line-height:1.4;color:var(--muted);text-align:right}
+.idx .m b{display:block;color:var(--ink);font-weight:500}
+.idx .ar{font-size:28px;justify-self:end;transition:transform .45s var(--ease-out),color .3s}
+.idx .th{display:none}
+@media (hover:hover) and (pointer:fine){
+  .idx:hover a{opacity:.22}
+  .idx a:hover{opacity:1}
+  .idx a:hover .t{transform:translateX(22px);color:var(--accent-text)}
+  .idx a:hover .ar{transform:rotate(-45deg);color:var(--accent-text)}
+}
+@media (hover:none),(pointer:coarse){
+  .idx a{grid-template-columns:1fr 76px;gap:6px 14px}
+  .idx .n{grid-column:1;grid-row:1}
+  .idx .t{grid-column:1;grid-row:2}
+  .idx .m{grid-column:1;grid-row:3;text-align:left}
+  .idx .ar{display:none}
+  .idx .th{display:block;grid-column:2;grid-row:1/4;width:76px;height:96px;object-fit:cover;border-radius:4px}
+}
+.cur-img{position:fixed;left:0;top:0;z-index:40;width:clamp(220px,21vw,330px);aspect-ratio:4/5;pointer-events:none;opacity:0;transition:opacity .35s var(--ease-out);overflow:hidden;border-radius:4px;display:none}
+.cur-img img{width:100%;height:100%;object-fit:cover;transform:scale(1.15);transition:transform .6s var(--ease-out)}
+.cur-img.on{opacity:1}.cur-img.on img{transform:scale(1)}
+@media (hover:hover) and (pointer:fine){.cur-img{display:block}}
+/* rodet horitzontal fixat */
+.reel{position:relative;margin-top:clamp(80px,12vw,170px);background:#0f0e0d;color:#fff}
+.reel-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:clamp(16px,2.6vw,30px)}
+.reel-head{display:flex;justify-content:space-between;align-items:baseline;padding:0 clamp(16px,3vw,40px)}
+.reel-head .eyb{flex:1;margin:0;color:rgba(255,255,255,.5)}.reel-head .eyb b{color:#fff}.reel-head .eyb::after{background:rgba(255,255,255,.14)}
+.reel-n{font-family:var(--display);font-weight:600;font-size:clamp(40px,6vw,96px);letter-spacing:-.05em;line-height:1;margin-left:24px;font-variant-numeric:tabular-nums}
+.reel-n small{font-size:.32em;color:rgba(255,255,255,.45);letter-spacing:0;margin-left:6px}
+.reel-track{display:flex;gap:clamp(12px,1.6vw,24px);padding:0 clamp(16px,3vw,40px);height:64vh;will-change:transform}
+.reel-track figure{margin:0;height:100%;flex:none;display:flex;flex-direction:column;gap:10px}
+.reel-track img{height:calc(100% - 30px);width:auto;border-radius:4px;display:block;background:#222}
+.reel-track figcaption{display:flex;justify-content:space-between;gap:14px;font-size:13px;color:rgba(255,255,255,.6)}
+.reel-track figcaption b{color:#fff;font-weight:500}
+@media (max-width:760px),(pointer:coarse){
+  .reel{height:auto!important}
+  .reel-pin{position:static;height:auto;padding:64px 0 56px}
+  .reel-track{height:62vh;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;transform:none!important}
+  .reel-track::-webkit-scrollbar{display:none}
+  .reel-track figure{scroll-snap-align:center}
+  .reel-track img{max-width:82vw;object-fit:cover}
+}
+/* xifres */
+.nums{background:var(--accent);color:#fff;padding:clamp(48px,7vw,96px) clamp(16px,3vw,40px)}
+.nums-g{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,3vw,40px)}
+.nums-g div{border-top:1px solid rgba(255,255,255,.45);padding-top:14px}
+.nums-g b{display:block;font-family:var(--display);font-weight:600;font-size:clamp(48px,7.4vw,118px);letter-spacing:-.055em;line-height:.9;font-variant-numeric:tabular-nums}
+.nums-g span{display:block;margin-top:10px;font-size:14px;color:rgba(255,255,255,.88)}
+@media (max-width:760px){.nums-g{grid-template-columns:1fr 1fr;row-gap:34px}}
+/* cursor */
+.cur{position:fixed;left:0;top:0;z-index:9998;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--accent);pointer-events:none;display:none;place-items:center;transition:width .35s var(--ease-out),height .35s var(--ease-out),margin .35s var(--ease-out),opacity .2s}
+.cur span{font:600 13px var(--body);color:#fff;opacity:0;transition:opacity .2s;white-space:nowrap}
+.cur.big{width:86px;height:86px;margin:-43px 0 0 -43px}.cur.big span{opacity:1}
+.cur.off{opacity:0}
+@media (hover:hover) and (pointer:fine){.cur{display:grid}}
+/* entrades amb l'scroll */
+.js .up{opacity:0;transform:translateY(48px);transition:opacity .9s var(--ease-out),transform .9s var(--ease-out)}
+.js .up.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .up{opacity:1;transform:none}.cur,.cur-img{display:none!important}.idx .t{transition:none}}
 </style>
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://unsolclik.cat/#negoci", "name": "unsolclik", "alternateName": "unsolclik · Fotografia esportiva", "description": "Fotògraf esportiu a La Garriga: fotos de partits de futbol i futbol sala, curses de trail i ciclocròs. Galeries per dorsal, packs per a famílies i cobertura d'esdeveniments per a clubs i organitzadors.", "url": "https://unsolclik.cat/", "logo": "https://unsolclik.cat/marca/icona-512.png", "image": "https://unsolclik.cat/marca/compartir.jpg", "telephone": "+34639234492", "address": {"@type": "PostalAddress", "addressLocality": "La Garriga", "addressRegion": "Barcelona", "addressCountry": "ES"}, "areaServed": [{"@type": "City", "name": "La Garriga"}, {"@type": "City", "name": "Granollers"}, {"@type": "City", "name": "L'Ametlla del Vallès"}, {"@type": "City", "name": "Les Franqueses del Vallès"}, {"@type": "City", "name": "Cardedeu"}, {"@type": "City", "name": "Aiguafreda"}, {"@type": "City", "name": "Figaró-Montmany"}, {"@type": "City", "name": "Canovelles"}], "founder": {"@type": "Person", "name": "Sergi Segú", "jobTitle": "Fotògraf esportiu"}, "knowsAbout": ["Fotografia esportiva", "Futbol", "Futbol sala", "Trail running", "Ciclocròs"], "sameAs": ["https://www.instagram.com/unsolclik/"], "priceRange": "€€"}</script>
@@ -542,6 +609,12 @@ footer .lnk.rv{border-color:var(--accent);color:var(--accent)}
 </section>
 <div class="mq" aria-label="Esdeveniments on hem fet fotos"><div class="mq-in"><small>On hem fet clic</small><span>Congost Trail Challenge</span><b>✳</b><span>Ciclocròs La Garriga</span><b>✳</b><span>CF Olímpic La Garriga</span><b>✳</b><span>CFS La Garriga</span><b>✳</b><span>Futbol amateur i base</span><b>✳</b><small>On hem fet clic</small><span>Congost Trail Challenge</span><b>✳</b><span>Ciclocròs La Garriga</span><b>✳</b><span>CF Olímpic La Garriga</span><b>✳</b><span>CFS La Garriga</span><b>✳</b><span>Futbol amateur i base</span><b>✳</b></div></div>
 <div class="wrap"><section class="stmt"><p class="eyb"><b>(Qui som)</b></p><p class="big" id="stmt">unsolclik és fotografia esportiva a La Garriga i voltants. Busco el moment just: l'esforç a la pujada, la roda que entra al fang, la pilota abans del xut. Un sol clic, al moment perfecte.</p></section></div>
+
+<section class="wrap idx-sec" id="index" aria-labelledby="idxT"><p class="eyb"><b>(Índex)</b> Què fotografio</p><h2 id="idxT">Quatre esports.<br>Un sol clic.</h2><ol class="idx" id="idx"></ol></section>
+<div class="cur-img" id="curImg" aria-hidden="true"><img alt=""></div>
+<section class="reel" id="reel" aria-label="Moments"><div class="reel-pin"><div class="reel-head"><p class="eyb"><b>(Moments)</b> Desplaça't</p><span class="reel-n" id="reelN">01</span></div><div class="reel-track" id="reelTrack"></div></div></section>
+<section class="nums" aria-label="unsolclik en xifres"><div class="nums-g" id="nums"></div></section>
+<div class="cur" id="cur" aria-hidden="true"><span></span></div>
 
 <div class="wrap">
 
@@ -1251,6 +1324,59 @@ Promise.all([loadImgs(), loadLogo(), document.fonts&&document.fonts.load?documen
   const ws=[...st.children];
   function lite(){ const r=st.getBoundingClientRect(), vh=innerHeight; const p=Math.min(1,Math.max(0,(vh*.85-r.top)/(r.height+vh*.35))); const k=Math.round(p*ws.length); ws.forEach((w,i)=>w.classList.toggle("on",i<k)); }
   onS();
+})();
+
+/* ===== Capa Godly ===== */
+(function(){
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches, fine=matchMedia("(hover:hover) and (pointer:fine)").matches;
+  const SHORT={cclg26:"Ciclocròs",ctc26:"Trail",fut:"Futbol",sala:"Futbol sala"};
+  const evs=EVENTS.slice().sort((a,b)=>(Date.parse(b.published||0)||0)-(Date.parse(a.published||0)||0));
+  const cover=e=>{ const f=e.folders&&Object.values(e.folders)[0]; return (f&&f.cover)||(e.real[0]&&e.real[0].file)||""; };
+  const cnt=e=>(e.real||[]).length;
+  // índex
+  const idx=document.getElementById("idx");
+  idx.innerHTML=evs.map((e,i)=>`<li><a href="#galeries" data-ev="${e.id}" data-img="${cover(e)}" data-cur="Obre"><span class="n">0${i+1}</span><span class="t">${SHORT[e.id]||e.name}</span><span class="m"><b>${e.name===(SHORT[e.id]||"")?e.sub.split("·")[0].trim():e.name}</b>${cnt(e)} fotos · ${e.date||e.sub.split("·").pop().trim()}</span><span class="ar" aria-hidden="true">→</span><img class="th" loading="lazy" alt="" src="${cover(e)}"></a></li>`).join("");
+  idx.addEventListener("click",ev=>{ const a=ev.target.closest("a[data-ev]"); if(!a) return; const b=document.querySelector('#events .ev[data-id="'+a.dataset.ev+'"]'); if(b) b.click(); });
+  // imatge que segueix el ratolí
+  const ci=document.getElementById("curImg"), cim=ci.querySelector("img"); let mx=0,my=0,ix=0,iy=0,cx=0,cy=0,loop=0;
+  const cur=document.getElementById("cur"), cl=cur.querySelector("span");
+  if(fine&&!reduce){
+    addEventListener("mousemove",e=>{ mx=e.clientX; my=e.clientY; if(!loop) loop=requestAnimationFrame(frame); },{passive:true});
+    function frame(){ ix+=(mx-ix)*.14; iy+=(my-iy)*.14; cx+=(mx-cx)*.35; cy+=(my-cy)*.35;
+      ci.style.transform=`translate3d(${ix+28}px,${iy-ci.offsetHeight/2}px,0) rotate(${Math.max(-6,Math.min(6,(mx-ix)*.08))}deg)`;
+      cur.style.transform=`translate3d(${cx}px,${cy}px,0)`;
+      loop=(Math.abs(mx-ix)+Math.abs(my-iy)>.3)?requestAnimationFrame(frame):0; }
+    idx.querySelectorAll("a").forEach(a=>{ a.addEventListener("mouseenter",()=>{ cim.src=a.dataset.img; ci.classList.add("on"); }); a.addEventListener("mouseleave",()=>ci.classList.remove("on")); });
+    document.addEventListener("mouseover",e=>{ const t=e.target.closest("[data-cur],.grid .ph,.folder,.ev"); cur.classList.toggle("big",!!t); cl.textContent=t?(t.dataset.cur||"Mira"):""; });
+    document.addEventListener("mouseleave",()=>cur.classList.add("off")); document.addEventListener("mouseenter",()=>cur.classList.remove("off"));
+  }
+  // rodet: 3 fotos de cada esport, intercalades
+  const picks=[]; for(let k=0;k<3;k++) evs.forEach(e=>{ const r=(e.real||[])[k]; if(r) picks.push({f:r.file,e}); });
+  const tr=document.getElementById("reelTrack"), rn=document.getElementById("reelN"), reel=document.getElementById("reel");
+  tr.innerHTML=picks.map((p,i)=>`<figure data-cur="Mira"><img ${i>3?'loading="lazy" ':''}alt="${SHORT[p.e.id]||p.e.name}, foto ${i+1}" src="${p.f}"><figcaption><b>${SHORT[p.e.id]||p.e.name}</b><span>${String(i+1).padStart(2,"0")}</span></figcaption></figure>`).join("");
+  tr.addEventListener("click",e=>{ const f=e.target.closest("figure"); if(!f) return; const i=[...tr.children].indexOf(f); const b=document.querySelector('#events .ev[data-id="'+picks[i].e.id+'"]'); if(b) b.click(); document.getElementById("galeries").scrollIntoView({behavior:reduce?"auto":"smooth"}); });
+  const N=picks.length, pad2=n=>String(n).padStart(2,"0");
+  const setN=i=>{ rn.innerHTML=pad2(i+1)+"<small>/ "+pad2(N)+"</small>"; }; setN(0);
+  const pinned=()=>matchMedia("(min-width:761px) and (pointer:fine)").matches;
+  let dist=0;
+  function size(){ if(!pinned()){ reel.style.height=""; tr.style.transform=""; return; } dist=Math.max(0,tr.scrollWidth-innerWidth); reel.style.height=(innerHeight+dist)+"px"; move(); }
+  function move(){ if(!pinned()) return; const r=reel.getBoundingClientRect(); const p=Math.min(1,Math.max(0,-r.top/Math.max(1,dist))); tr.style.transform=`translate3d(${-p*dist}px,0,0)`; setN(Math.min(N-1,Math.round(p*(N-1)))); }
+  addEventListener("scroll",()=>requestAnimationFrame(move),{passive:true}); addEventListener("resize",size);
+  tr.querySelectorAll("img").forEach(im=>im.addEventListener("load",size)); size();
+  tr.addEventListener("scroll",()=>{ if(pinned()) return; const w=tr.scrollWidth-tr.clientWidth; setN(Math.round((tr.scrollLeft/Math.max(1,w))*(N-1))); },{passive:true});
+  // xifres
+  const total=EVENTS.reduce((a,e)=>a+cnt(e),0);
+  const NUMS=[[total,"fotos publicades"],[EVENTS.length,"esports i curses"],[8,"municipis on treballo"],[4,"clubs i organitzadors"]];
+  const ng=document.getElementById("nums");
+  ng.innerHTML=NUMS.map(([v,l])=>`<div><b data-to="${v}">${reduce?v:0}</b><span>${l}</span></div>`).join("");
+  // entrades i comptadors
+  const targets=[...document.querySelectorAll(".idx li,.nums-g>div,.sec2>h2,.sec2>.eyb,#index h2")];
+  if(!reduce&&"IntersectionObserver" in window){
+    targets.forEach((t,i)=>{ t.classList.add("up"); t.style.transitionDelay=(t.matches(".idx li,.nums-g>div")?([...t.parentNode.children].indexOf(t)*70):0)+"ms"; });
+    const io=new IntersectionObserver(es=>es.forEach(en=>{ if(!en.isIntersecting) return; const t=en.target; t.classList.add("in"); io.unobserve(t);
+      const b=t.querySelector("b[data-to]"); if(b){ const to=+b.dataset.to, t0=performance.now(); (function st(now){ const k=Math.min(1,(now-t0)/1400); b.textContent=Math.round(to*(1-Math.pow(1-k,4))); if(k<1) requestAnimationFrame(st); })(t0); } }),{rootMargin:"0px 0px -12% 0px"});
+    targets.forEach(t=>io.observe(t));
+  } else ng.querySelectorAll("b[data-to]").forEach(b=>b.textContent=b.dataset.to);
 })();
 </script>
 
