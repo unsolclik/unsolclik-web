@@ -245,6 +245,11 @@ footer .flogo{width:140px;aspect-ratio:1499/251;background:linear-gradient(90deg
 .nextc .acts button.pri{background:var(--accent-ui);color:var(--accent-ink)}
 .qrbox{background:#fff;padding:14px;border-radius:12px;align-self:center}
 .org .lnk{border-color:var(--bg);color:var(--bg);margin-top:8px}
+.gal-closed .tools,.gal-closed #found,.gal-closed #grid,.gal-closed #galBack{display:none!important}
+html:not(.gal-closed) #folders{display:none!important}
+.gback{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:6px 0 14px;padding:10px 18px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font:500 15px var(--body);cursor:pointer;scroll-margin-top:90px;transition:border-color .2s,color .2s}
+.gback b{font-weight:600}
+@media (hover:hover) and (pointer:fine){.gback:hover{border-color:var(--accent-ui);color:var(--accent-text)}}
 .folders{display:none;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;padding:4px 0 16px}
 .folders.show{display:grid}
 .folder{position:relative;border:0;padding:0;border-radius:14px;overflow:hidden;aspect-ratio:4/3;cursor:pointer;background:var(--ink);text-align:left;color:#fff}
@@ -665,6 +670,7 @@ section.sec2[aria-label="Moments destacats"]{display:none}
   <div class="launch" id="launch"></div>
 
   <div class="folders" id="folders"></div>
+  <button class="gback" id="galBack" type="button"><span aria-hidden="true">←</span> Totes les carpetes · <b></b></button>
 
   <div class="tools">
     <div class="search">
@@ -962,7 +968,7 @@ function watermark(g,w,h){ // logo blanc, 68% d'opacitat, ample = 22% del costat
 
 /* ---------- estat ---------- */
 const LATEST=EVENTS.reduce((a,e)=> (Date.parse(e.published||0)||0) >= (Date.parse(a.published||0)||0) ? e : a, EVENTS[0]);
-const state={ ev:LATEST, q:"", point:null, carts:{}, dorsalPack:{} };
+const state={ ev:LATEST, q:"", point:null, open:false, carts:{}, dorsalPack:{} };
 const cart=()=> state.carts[state.ev.id] ||= new Set();
 const shown=()=> state.ev.photos.filter(p=>(!state.q||p.dorsals.includes(+state.q)) && (!state.point||p.point===state.point));
 
@@ -977,7 +983,7 @@ function renderHead(){
 }
 function renderFolders(){
   const ev=state.ev, el=$("folders");
-  if(!ev.folders){ el.classList.remove("show"); el.innerHTML=""; return; }
+  if(!ev.folders){ el.classList.add("show"); const n=ev.photos.length, cov=ev.real[0]?ev.real[0].file:""; el.innerHTML=`<button class="folder" data-folder="__all"><img alt="" src="${cov}"><span class="ftab">galeria</span><span class="fcap"><b>${ev.name}</b><span>${[ev.date,n+" fotos"].filter(Boolean).join(" · ")}</span></span></button>`; return; }
   el.classList.add("show");
   el.innerHTML=ev.points.filter(pt=>ev.photos.some(p=>p.point===pt)).map(pt=>{
     const f=ev.folders[pt]||{title:pt}, n=ev.photos.filter(p=>p.point===pt).length;
@@ -986,6 +992,8 @@ function renderFolders(){
   }).join("");
 }
 function renderGrid(){
+  document.documentElement.classList.toggle("gal-closed",!state.open);
+  const gb=$("galBack"); if(gb){ const f=state.point&&state.ev.folders&&state.ev.folders[state.point]; gb.querySelector("b").textContent= state.q? "Fotos amb el "+(state.ev.sport==="foot"?"número":"dorsal")+" "+state.q : (f? (f.rival?f.title+" vs "+f.rival:f.title) : state.ev.name); }
   const list=shown(), c=cart();
   const dp=state.dorsalPack[state.ev.id];
   let f="";
@@ -1154,7 +1162,7 @@ const car=document.querySelector(".car");
 ["mouseleave","touchend","focusout"].forEach(ev=>car.addEventListener(ev,()=>{ setTimeout(()=>paused=false,ev==="touchend"?4000:0); },{passive:true}));
 $("track").onclick=e=>{
   const b=e.target.closest(".slide"); if(!b) return; const {e:ev,p}=featured()[+b.dataset.i];
-  state.ev=ev; state.point=p.dorsals.length&&ev.sport!=="foot"?null:p.point; state.q=p.dorsals.length?String(p.dorsals[0]):""; $("dorsal").value=state.q; renderAll();
+  state.ev=ev; state.point=p.dorsals.length&&ev.sport!=="foot"?null:p.point; state.q=p.dorsals.length?String(p.dorsals[0]):""; state.open=true; $("dorsal").value=state.q; renderAll();
   document.querySelector(".tools").scrollIntoView({behavior:reduce?"auto":"smooth"}); openLb(p.id);
 };
 
@@ -1197,8 +1205,9 @@ $("lb").addEventListener("touchend",e=>{ if(tx===null) return; const dx=e.change
 
 function gc(path,title){ try{ if(window.goatcounter&&window.goatcounter.count) window.goatcounter.count({path:path,title:title,event:true}); }catch(_){} }
 const slug=t=>String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-$("events").onclick=e=>{ const b=e.target.closest(".ev"); if(!b) return; state.ev=EVENTS.find(x=>x.id===b.dataset.id); state.enter=true; state.point=null; state.q=""; $("dorsal").value=""; renderAll(); gc("esport-"+state.ev.id,"Esport: "+state.ev.name); };
-$("folders").onclick=e=>{ const b=e.target.closest("[data-folder]"); if(!b) return; state.point= state.point===b.dataset.folder? null : b.dataset.folder; state.enter=true; if(state.point) gc("carpeta-"+state.ev.id+"-"+slug(state.point),"Carpeta: "+state.ev.name+" · "+state.point); renderHead(); renderGrid(); document.querySelector(".tools").scrollIntoView({behavior:reduce?"auto":"smooth"}); };
+$("events").onclick=e=>{ const b=e.target.closest(".ev"); if(!b) return; state.ev=EVENTS.find(x=>x.id===b.dataset.id); state.enter=true; state.point=null; state.open=false; state.q=""; $("dorsal").value=""; renderAll(); gc("esport-"+state.ev.id,"Esport: "+state.ev.name); };
+$("folders").onclick=e=>{ const b=e.target.closest("[data-folder]"); if(!b) return; const f=b.dataset.folder; state.point= f==="__all"? null : f; state.open=true; state.enter=true; gc("carpeta-"+state.ev.id+"-"+slug(f==="__all"?"totes":f),"Carpeta: "+state.ev.name+(state.point?" · "+state.point:"")); renderHead(); renderGrid(); document.getElementById("galBack").scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"}); };
+$("galBack").onclick=()=>{ state.open=false; state.point=null; state.q=""; $("dorsal").value=""; renderHead(); renderGrid(); document.getElementById("galeries").scrollIntoView({behavior:reduce?"auto":"smooth"}); };
 $("chips").onclick=e=>{ const b=e.target.closest(".chip"); if(!b) return; state.point=b.dataset.p||null; renderHead(); renderGrid(); };
 $("dorsal").oninput=e=>{ e.target.value=e.target.value.replace(/\D/g,"").slice(0,5); state.q=e.target.value; renderGrid(); };
 $("clear").onclick=()=>{ $("dorsal").value=""; state.q=""; renderGrid(); $("dorsal").focus(); };
@@ -1242,7 +1251,7 @@ function renderStory(){ // exemple del marc per a històries que rep qui compart
   g.fillStyle="#ff5a1f"; g.font="700 16px Figtree, Arial"; g.fillText("foto @"+CONFIG.instagram,c.width/2,c.height-30);
   $("storyPrev").src=c.toDataURL("image/jpeg",.85);
 }
-function pickHash(){ if(location.hash==="#jb"){ state.ev=EVENTS.find(x=>x.id==="fut"); state.point="Juvenil B"; state.q=""; $("dorsal").value=""; renderAll(); return; } const e=EVENTS.find(x=>x.id===location.hash.slice(1)); if(e && e!==state.ev){ state.ev=e; state.point=null; state.q=""; $("dorsal").value=""; renderAll(); } }
+function pickHash(){ if(location.hash==="#jb"){ state.ev=EVENTS.find(x=>x.id==="fut"); state.point="Juvenil B"; state.open=true; state.q=""; $("dorsal").value=""; renderAll(); return; } const e=EVENTS.find(x=>x.id===location.hash.slice(1)); if(e && e!==state.ev){ state.ev=e; state.point=null; state.open=!e.folders; state.q=""; $("dorsal").value=""; renderAll(); } }
 window.addEventListener("hashchange",pickHash); pickHash();
 /* ---------- Últim esdeveniment i cercador de la portada ---------- */
 function goGallery(){ $("galeries").scrollIntoView({behavior:reduce?"auto":"smooth"}); }
@@ -1250,13 +1259,13 @@ function goGallery(){ $("galeries").scrollIntoView({behavior:reduce?"auto":"smoo
   const e=LATEST, f=e.folders&&Object.values(e.folders)[0], img=(f&&f.cover)||(e.real[0]&&e.real[0].file)||"";
   $("spot").innerHTML=`<img src="${img}" alt="" loading="lazy"><span class="ct"><span class="lab">Últim esdeveniment</span><b>${e.name}</b><span class="sub">${e.sub}${e.date?" · "+e.date:""}</span><em>Veure les ${e.photos.length} fotos →</em></span>`;
   $("spot").setAttribute("aria-label",`${e.name}: veure les ${e.photos.length} fotos`);
-  $("spot").onclick=()=>{ state.ev=e; state.enter=true; state.point=null; state.q=""; $("dorsal").value=""; renderAll(); gc("esport-"+e.id,"Esport: "+e.name); goGallery(); };
+  $("spot").onclick=()=>{ state.ev=e; state.enter=true; state.point=null; state.open=!e.folders; state.q=""; $("dorsal").value=""; renderAll(); gc("esport-"+e.id,"Esport: "+e.name); goGallery(); };
   $("findDorsal").oninput=ev=>{ ev.target.value=ev.target.value.replace(/\D/g,"").slice(0,5); $("findMsg").textContent=""; };
   $("findForm").onsubmit=ev=>{ ev.preventDefault(); const v=$("findDorsal").value.trim(); if(!v){ $("findDorsal").focus(); return; }
     const order=[LATEST,...EVENTS.slice().reverse().filter(x=>x!==LATEST)];
     const hit=order.find(x=>x.photos.some(p=>p.dorsals.map(String).includes(v)));
     if(!hit){ $("findMsg").textContent=`Encara no tenim fotos amb el ${v}. Mira les galeries o escriu-me i la busco a mà.`; return; }
-    state.ev=hit; state.enter=true; state.point=null; state.q=v; $("dorsal").value=v; renderAll(); gc("cerca-portada","Cerca des de la portada"); goGallery(); };
+    state.ev=hit; state.enter=true; state.point=null; state.open=true; state.q=v; $("dorsal").value=v; renderAll(); gc("cerca-portada","Cerca des de la portada"); goGallery(); };
 })();
 { const nav=$("events"), act=nav&&nav.querySelector('[aria-pressed="true"]'); if(act) nav.scrollLeft=act.offsetLeft-nav.offsetLeft-16; }
 (function(){ let els=[...document.querySelectorAll(".sec2,.car,.hero")].filter(el=>el.getBoundingClientRect().top>innerHeight);
