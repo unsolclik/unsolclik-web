@@ -3,5 +3,6 @@ Allow: /
 Disallow: /tria.html
 Disallow: /nova.html
 Disallow: /tools/
+Disallow: /DESIGN.md
 
 Sitemap: https://unsolclik.cat/sitemap.xml
