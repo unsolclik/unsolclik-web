@@ -335,7 +335,8 @@ h2{font-family:var(--display);font-weight:900;font-size:clamp(26px,3.6vw,38px);l
 .spotc{position:relative;display:block;width:100%;border:0;padding:0;border-radius:20px;overflow:hidden;background:var(--ink);cursor:pointer;text-align:left;color:#fff;aspect-ratio:16/9;min-height:320px}
 @media (max-width:760px){.spotc{aspect-ratio:4/5}}
 @media (min-width:761px){.spotc{aspect-ratio:auto;height:min(62vh,560px)}.spotc img{object-position:50% 35%}}
-.spotc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease-out)}
+.spotc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease-out),opacity 1.1s ease}
+.spotc img.sp{opacity:0}.spotc img.sp.on{opacity:1}
 @media (hover:hover) and (pointer:fine){.spotc:hover img{transform:scale(1.03)}}
 .spotc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.78) 100%)}
 .spotc .ct{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:clamp(18px,3vw,32px);display:grid;gap:6px}
@@ -1067,7 +1068,16 @@ window.addEventListener("hashchange",pickHash); pickHash();
 function goGallery(){ $("galeries").scrollIntoView({behavior:reduce?"auto":"smooth"}); }
 (function(){
   const e=LATEST, f=e.folders&&Object.values(e.folders)[0], img=(f&&f.cover)||(e.real[0]&&e.real[0].file)||"";
-  $("spot").innerHTML=`<img src="${img}" alt="" loading="lazy"><span class="ct"><span class="lab">Últim esdeveniment</span><b>${e.name}</b><span class="sub">${e.sub}${e.date?" · "+e.date:""}</span><em>Veure les ${e.photos.length} fotos →</em></span>`;
+  const pool=e.real.map(x=>x.file).filter(x=>x!==img), K=Math.min(7,pool.length), pics=[img,...Array.from({length:K},(_,i)=>pool[Math.floor(i*pool.length/K)])].filter(Boolean);
+  $("spot").innerHTML=pics.map((src,i)=>i?`<img data-src="${src}" alt="" class="sp">`:`<img src="${src}" alt="" loading="lazy" class="sp on">`).join("")+`<span class="ct"><span class="lab">Últim esdeveniment</span><b>${e.name}</b><span class="sub">${e.sub}${e.date?" · "+e.date:""}</span><em>Veure les ${e.photos.length} fotos →</em></span>`;
+  (function(){ const ims=[...$("spot").querySelectorAll("img.sp")]; if(ims.length<2||reduce) return; let i=0, t=0, vis=false, hold=false;
+    const load=im=>{ if(im.dataset.src){ im.src=im.dataset.src; im.removeAttribute("data-src"); } };
+    const next=()=>{ const n=(i+1)%ims.length; load(ims[n]); load(ims[(n+1)%ims.length]); const go=()=>{ ims[i].classList.remove("on"); ims[n].classList.add("on"); i=n; }; ims[n].complete&&ims[n].naturalWidth?go():ims[n].addEventListener("load",go,{once:true}); };
+    const run=()=>{ clearInterval(t); if(vis&&!hold&&!document.hidden) t=setInterval(next,3500); };
+    new IntersectionObserver(es=>{ vis=es[0].isIntersecting; if(vis) load(ims[1]); run(); }).observe($("spot"));
+    ["mouseenter","focusin"].forEach(ev=>$("spot").addEventListener(ev,()=>{ hold=true; run(); }));
+    ["mouseleave","focusout"].forEach(ev=>$("spot").addEventListener(ev,()=>{ hold=false; run(); }));
+    document.addEventListener("visibilitychange",run); })();
   $("spot").setAttribute("aria-label",`${e.name}: veure les ${e.photos.length} fotos`);
   $("spot").onclick=()=>{ state.ev=e; state.enter=true; state.point=null; state.open=!e.folders; state.q=""; $("dorsal").value=""; renderAll(); gc("esport-"+e.id,"Esport: "+e.name); goGallery(); };
   $("findDorsal").oninput=ev=>{ ev.target.value=ev.target.value.replace(/\D/g,"").slice(0,5); $("findMsg").textContent=""; };
